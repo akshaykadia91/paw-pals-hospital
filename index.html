@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Paw Pals Hospital</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff6b8b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Paw Pals Hospital"><meta property="og:description" content="Rescue animals, drive the ambulance, treat, operate & care — a game for little kids."><meta property="og:image" content="thumb.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Paw Pals">
+<meta property="og:title" content="Paw Pals Hospital"><meta property="og:description" content="Rescue animals, drive the ambulance, treat, operate &amp; care — a game for little kids."><meta property="og:image" content="thumb.jpg">
 <meta name="claude:search" content="Animal rescue and hospital game for phones with fur-textured pets. Pick a coloured ambulance, drive to the rescue, free the trapped animal, treat it at the hospital, operate in the operation theatre, feed it, take it home and clean up the location. 16 rescue stories plus a free-play hospital. Vet, pet doctor, ambulance game.">
 <style>
 :root{--wall:#d8f3ec;--wall2:#bfe9df;--ink:#24324a;--sub:#6b7a90;--pri:#ff6b8b;--pri2:#ff8fa8;--ok:#2fbf71;--gold:#ffbf3c;--red:#ff4d5e;--blue:#4aa3ff}
@@ -292,6 +293,8 @@ body.dark .empty{color:#b9c3d6;border-color:#ffffff22}
   <h1>Paw Pals <span>Hospital</span></h1>
   <div class="by">App by Akshay Kadia</div>
   <button class="big" id="playBtn">Let's Rescue!</button>
+  <button class="ghost" id="instBtn" style="display:none;margin-top:16px;font-size:17px">📲 Install app</button>
+  <div id="iosHint" style="display:none;margin-top:14px;color:#6b7a90;font-weight:700;font-size:14px;padding:0 24px">To install: tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b></div>
 </section>
 
 <section id="home" class="screen">
@@ -1117,6 +1120,15 @@ applyTheme();refreshTop();requestAnimationFrame(tick);
 window.__g={get ex(){return ex},get drv(){return drv},get story(){return story},S:()=>S,STORIES,startStory,activeInst,AIL,closeModal,setTab,finishDrive:()=>{if(drv){drv.x=drv.D}}};
 }
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+<script>
+(function(){var dp=null,b=document.getElementById('instBtn'),standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})}
+if(standalone)return;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;b.style.display='inline-block'});
+b.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.style.display='none'})};
+window.addEventListener('appinstalled',function(){b.style.display='none'});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('iosHint').style.display='block';
+})();
+</script>
 </body>
 </html>
