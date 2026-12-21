@@ -285,6 +285,77 @@ body.dark .empty{color:#b9c3d6;border-color:#ffffff22}
 .ghost{background:#eef2f7;font-weight:800;padding:12px 18px;border-radius:16px;margin-top:6px}
 .btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #confetti{position:absolute;inset:0;pointer-events:none;z-index:55}
+
+/* ===== master upgrade: glass UI, dashboard, notifications, doors, loader, night ===== */
+#home{background:radial-gradient(circle at 15% 10%,#ffd6e5 0,transparent 40%),radial-gradient(circle at 90% 30%,#c9ecff 0,transparent 45%),radial-gradient(circle at 30% 90%,#d8f7d0 0,transparent 45%),linear-gradient(180deg,var(--wall),var(--wall2))}
+.glass,.pill,.nav,.desk,.pcard,.scard,.sitem,.acard,.task,.dbar,.empty{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.75)}
+.glass{border-radius:22px;padding:12px 14px;box-shadow:0 8px 24px #1d3b6e14}
+.desk{background:linear-gradient(135deg,rgba(255,247,234,.85),rgba(255,233,201,.7))!important}
+.lvlcard{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.lvbadge{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 26px 'Baloo 2',system-ui;color:#fff;background:linear-gradient(135deg,#ff8fa8,#ff4d74);box-shadow:0 6px 0 #c2185b55}
+.lvlcard b{font-size:16px}.lvlcard small{color:var(--sub);font-weight:700}
+.xpbar{height:12px;border-radius:10px;background:#e3e9f1;overflow:hidden;margin:5px 0 2px}
+.xpbar i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#ffbf3c,#ff6b8b);transition:width 1s cubic-bezier(.2,.9,.3,1.2);background-size:200% 100%;animation:shine 2s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.stat{border-radius:18px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.62);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 12px #1d3b6e10}
+.stat i{font-style:normal;font-size:20px;display:block}.stat b{display:block;font:800 20px 'Baloo 2',system-ui;line-height:1.1}.stat small{font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.1;display:block}
+.stat.pop b{animation:pop .4s}
+.cleanbox{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cleanbox b{font-size:14px}
+.cleanbox .xpbar i{background:linear-gradient(90deg,#2fbf71,#7fe3b0);animation:none}
+.cleanbox.dirty .xpbar i{background:linear-gradient(90deg,#ff4d5e,#ffb020)}
+.hmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;border-radius:24px;background:linear-gradient(180deg,#fff 0 18%,#ffe1e9 18% 20%,#eaf6ff 20%);box-shadow:0 8px 24px #1d3b6e18;position:relative;margin-bottom:10px}
+.hmap::before{content:"🏥 PAW PALS HOSPITAL";grid-column:1/-1;text-align:center;font:800 15px 'Baloo 2',system-ui;color:#ff4d74;letter-spacing:1px;padding:2px 0 6px}
+.room2{border-radius:16px;padding:8px 4px;text-align:center;background:#fff;box-shadow:0 4px 0 #0000000f;cursor:pointer;position:relative;transition:transform .15s}
+.room2:active{transform:scale(.95)}
+.room2 i{font-style:normal;font-size:28px;display:block}.room2 b{display:block;font-size:12px;line-height:1.15}.room2 small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+.room2 .cnt{position:absolute;top:-6px;right:-4px;background:#ff4d74;color:#fff;font-weight:800;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;border:2px solid #fff;padding:0 4px}
+.room2.alert{animation:alertp 1s infinite}@keyframes alertp{50%{box-shadow:0 0 0 4px #ff4d5e88}}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.bdg{border-radius:16px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.62);border:1px solid #fff}
+.bdg i{font-style:normal;font-size:30px;display:block}.bdg b{display:block;font-size:11.5px;line-height:1.15}.bdg small{font-size:10px;color:var(--sub);font-weight:600;display:block;line-height:1.2}
+.bdg.off i{filter:grayscale(1);opacity:.35}.bdg.off b{color:#98a3b3}
+.bdg.on{background:linear-gradient(160deg,#fff7d6,#ffe9b0)!important;box-shadow:0 0 0 2px #ffcf4d}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.6);padding:5px;border-radius:18px;margin:10px 0 0;backdrop-filter:blur(10px)}
+.seg button{flex:1;border-radius:14px;padding:8px 0;font-weight:800;background:none;color:var(--sub)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 3px 8px #0001}
+#notifs{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;width:min(92vw,380px);pointer-events:none}
+.notif{display:flex;gap:10px;align-items:center;background:rgba(36,50,74,.92);color:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 10px 30px #0004;animation:nin .45s cubic-bezier(.2,.9,.3,1.3);backdrop-filter:blur(10px)}
+.notif i{font-style:normal;font-size:30px}.notif b{display:block;font-size:15px}.notif span{font-size:12.5px;opacity:.85;font-weight:600}
+.notif.out{animation:nout .45s forwards}
+@keyframes nin{from{transform:translateY(-40px) scale(.9);opacity:0}}@keyframes nout{to{transform:translateY(-40px);opacity:0}}
+#wx{position:fixed;inset:0;pointer-events:none;z-index:4;display:none}
+.door{position:fixed;top:0;bottom:0;width:50%;z-index:46;pointer-events:none;background:linear-gradient(90deg,#e8f3fb,#ffffff 50%,#e8f3fb);transition:transform .75s cubic-bezier(.6,0,.2,1);transform:translateX(-102%);box-shadow:0 0 30px #0003}
+.door.r{right:0;transform:translateX(102%)}.door.l{left:0}
+.door i{position:absolute;top:22%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#cfe9ff,#9fd0f5);border:8px solid #fff;box-shadow:0 0 0 3px #b9d3e8}
+.door.l i{right:14%}.door.r i{left:14%}
+.door::after{content:"✚";position:absolute;top:56%;font:900 60px system-ui;color:#ff4d74}.door.l::after{right:20%}.door.r::after{left:20%}
+.door.shut{transition:none;transform:none}
+.avw.enter{animation:walkin .9s ease-out}.avw.enter2{animation:walkin2 .9s ease-out}
+@keyframes walkin{0%{transform:translateX(-120%) rotate(-6deg)}40%{transform:translateX(-50%) translateY(-6%) rotate(5deg)}70%{transform:translateX(-10%) rotate(-3deg)}100%{transform:none}}
+@keyframes walkin2{0%{transform:scale(.4) translateY(30%);opacity:0}70%{transform:scale(1.06)}100%{transform:none;opacity:1}}
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#6cc6ff,#ffd1dc);transition:opacity .5s}
+#loader.done{opacity:0;pointer-events:none}
+.lpaw{font-size:84px;animation:lp .8s ease-in-out infinite}@keyframes lp{50%{transform:translateY(-16px) rotate(10deg) scale(1.08)}}
+.ltitle{font:800 32px 'Baloo 2',system-ui;color:#fff;-webkit-text-stroke:2px #ff4d74;paint-order:stroke fill;margin:8px 0 14px}
+.lbar{width:220px;height:16px;border-radius:10px;background:#ffffff88;overflow:hidden;border:3px solid #fff}.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffbf3c,#ff4d74);transition:width .3s}
+.ltip{margin-top:10px;font-weight:700;color:#1d3b6e}
+.profile .face{width:150px;height:146px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.ptags span{background:#f4f7fb;border-radius:12px;padding:4px 10px;font-weight:700;font-size:13px}
+.journey{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px;font-size:22px}
+.vol{width:100%;accent-color:#ff4d74}
+/* night mode */
+body.night #title{background:linear-gradient(180deg,#0f1b44 0%,#2a3a78 55%,#4a5aa0 100%)!important}
+body.night .sun{background:radial-gradient(#ffffff,#d7defa)!important;box-shadow:0 0 40px 14px #c9d4ff55!important}body.night .sun i{display:none}
+body.night .cloud{opacity:.35}body.night .hills path{filter:brightness(.55)}
+body.night #title .by,body.night .logo b{color:#e6ecff}
+body.night #exam.loc .room{filter:brightness(.6) saturate(.85) hue-rotate(8deg)}
+body.night #home{background:radial-gradient(circle at 20% 10%,#3a4a8a 0,transparent 45%),linear-gradient(180deg,#26325e,#1b2346)}
+body.night #home .sec,body.night #home .brand{color:#fff}
+body.night .tsky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 20%,#fff,transparent),radial-gradient(2px 2px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 40%,#fff,transparent),radial-gradient(2px 2px at 10% 45%,#fff,transparent);animation:twk 3s ease-in-out infinite}
+@keyframes twk{50%{opacity:.4}}
+
 /* title+map */
 .p3c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .face img,.bub img,.pc img{width:100%;height:100%;object-fit:cover;display:block}
@@ -389,15 +460,23 @@ body.dark .empty{color:#b9c3d6;border-color:#ffffff22}
   </div>
   <div class="content" id="tab-stories">
     <div class="desk"><div class="nurse">🚑</div><p>Every rescue is open — pick <b>any story</b>. Drive the ambulance, save the animal, treat it, operate, feed it, take it home and clean up!</p></div>
+    <div class="seg" id="diffSeg"></div>
     <div class="sec">Rescue Stories <small id="storyCount"></small></div>
     <div id="storyList"></div>
   </div>
   <div class="content" id="tab-lobby" style="display:none">
+    <div class="glass lvlcard"><div class="lvbadge" id="dLvl">1</div><div class="grow"><b id="dRank">Hospital Level 1</b><div class="xpbar"><i id="dXp"></i></div><small id="dXpTxt"></small></div></div>
+    <div class="stats" id="dStats"></div>
+    <div class="glass cleanbox"><div class="grow"><b>🧼 Hospital cleanliness <span id="dCleanTxt"></span></b><div class="xpbar"><i id="dClean"></i></div></div><button class="treat" id="cleanBtn">🧹 Clean</button></div>
+    <div class="sec">Hospital Map <small>Tap a room</small></div>
+    <div class="hmap" id="hmap"></div>
     <div class="desk"><div class="nurse">👩‍⚕️</div><p id="deskMsg"></p></div>
-    <div class="sec">Waiting Room <small id="curedCount"></small></div>
+    <div class="sec" id="waitSec">Waiting Room <small id="curedCount"></small></div>
     <div id="queue"></div>
-    <div class="sec">Recovery Ward <small id="wardCount"></small></div>
+    <div class="sec" id="wardSec">Recovery Ward <small id="wardCount"></small></div>
     <div id="ward"></div>
+    <div class="sec">Badges <small id="badgeCount"></small></div>
+    <div class="badges" id="badges"></div>
   </div>
   <div class="content" id="tab-garage" style="display:none">
     <div class="sec">Ambulance Garage <small>All free</small></div>
@@ -410,7 +489,7 @@ body.dark .empty{color:#b9c3d6;border-color:#ffffff22}
     <div class="grid" id="albumGrid"></div>
   </div>
   <div class="content" id="tab-shop" style="display:none">
-    <div class="sec">Hospital Upgrades</div>
+    <div class="sec">💊 Pharmacy, Staff & Upgrades</div>
     <div id="shopList"></div>
     <div class="sec">Wall Colors</div>
     <div class="themes" id="themeList"></div>
@@ -461,6 +540,9 @@ body.dark .empty{color:#b9c3d6;border-color:#ffffff22}
 </section>
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<canvas id="wx"></canvas><div id="notifs"></div>
+<div id="doorL" class="door l"><i></i></div><div id="doorR" class="door r"><i></i></div>
+<div id="loader"><div class="lpaw">🐾</div><div class="ltitle">Paw Pals Hospital</div><div class="lbar"><i id="lfill"></i></div><div class="ltip" id="ltip">Warming up the ambulance…</div></div>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
 
@@ -482,6 +564,8 @@ const SPECIES=[
 {id:'blackcat',n:'Black Cat',fur:'#34343c',light:'#45454f',dark:'#18181c',ear:'pointy',earIn:'#8a6870',eye:'#e9c537',pupil:'s',nose:'#5b4a54',sn:.1,head:[88,78],tail:'long',pat:'',wh:'#c9c9d4',ch:true,f:'🐟',lv:6},
 {id:'raccoon',n:'Raccoon',fur:'#8c8f97',light:'#eeeef0',dark:'#27282d',ear:'pointy',earS:.75,earIn:'#d9d9de',eye:'#1b1b1b',pupil:'r',nose:'#1b1b1f',sn:.6,head:[92,80],tail:'ringed',pat:'raccoon',wh:'#ffffff',ch:true,lid:'#27282d',f:'🍓',lv:6},
 {id:'lion',n:'Lion Cub',fur:'#dba453',light:'#f8e6c2',dark:'#8a5722',ear:'round',earS:.75,earIn:'#f3d9a8',eye:'#a9731d',pupil:'r',nose:'#9e5d5d',sn:.5,head:[90,82],tail:'tuft',pat:'mane',wh:'#ffffff',ch:true,f:'🍗',lv:7},
+{id:'parrot',n:'Parrot',fur:'#35b84f',light:'#ffd84a',dark:'#2b7fd6',ear:'crest',eye:'#1a1410',pupil:'r',nose:'beak',sn:.3,head:[82,80],tail:'feather',pat:'',wh:null,ch:false,bird:1,legC:'#f0a35a',f:'🌻',lv:1,er:14},
+{id:'turtle',n:'Turtle',fur:'#7cc35a',light:'#f0dd8c',dark:'#9a6a32',ear:'none',eye:'#2a1a10',pupil:'r',nose:'turtle',sn:.35,head:[74,70],tail:'short',pat:'turtle',wh:null,ch:false,smooth:1,f:'🥬',lv:1},
 {id:'calf',n:'Calf',fur:'#fbfbf9',light:'#ffffff',dark:'#2a2a2e',ear:'side',earC:'#2a2a2e',eye:'#2a1a12',pupil:'r',nose:'cow',sn:.6,head:[86,86],tail:'tuft',pat:'cow',wh:null,ch:false,f:'🌾',lv:8}
 ];
 const EAR={
@@ -492,7 +576,9 @@ const EAR={
  round:{dx:-4,dy:6,rot:0,s:1,front:0,c:[0,0]},
  koala:{dx:-6,dy:8,rot:0,s:1,front:0,c:[-22,18]},
  pig:{dx:0,dy:2,rot:-4,s:1,front:0,c:[0,-8]},
- side:{dx:-6,dy:40,rot:0,s:1,front:0,c:[-40,8]}
+ side:{dx:-6,dy:40,rot:0,s:1,front:0,c:[-40,8]},
+ none:{dx:0,dy:0,rot:0,s:1,front:0,c:[10,30]},
+ crest:{dx:0,dy:0,rot:0,s:1,front:0,c:[10,30]}
 };
 function shade(h,a){let c=parseInt(h.slice(1),16),r=c>>16,g=c>>8&255,b=c&255;const f=a<0?0:255,t=Math.abs(a);
  r=Math.round((f-r)*t+r);g=Math.round((f-g)*t+g);b=Math.round((f-b)*t+b);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
@@ -500,7 +586,7 @@ let UID=0;
 function geo(sp){
  const HY=165,sn=sp.sn,hrx=sp.head[0],hry=sp.head[1],er=(sp.er||15)*1.12,ey=HY-4,exL=200-hrx*.4,exR=200+hrx*.4;
  const my=HY+34+sn*16,mrx=36+sn*14,mry=26+sn*12,ny=my-mry*.5,nw=14+sn*7;
- const mb=sp.nose==='pig'?ny+28:sp.nose==='koala'?ny+32:sp.nose==='cow'?ny+22:ny+12;
+ const mb=sp.nose==='beak'?ny+34:sp.nose==='pig'?ny+28:sp.nose==='koala'?ny+32:sp.nose==='cow'?ny+22:ny+12;
  const E=EAR[sp.ear],s=(sp.earS||1)*E.s,bx=200-hrx*.62+E.dx,by=HY-hry*.68+E.dy;
  const el={x:bx+E.c[0]*s,y:by+E.c[1]*s};
  return {HY,sn,hrx,hry,er,ey,exL,exR,my,mrx,mry,ny,nw,mb,bx,by,es:s,E,earL:el,earR:{x:400-el.x,y:el.y}}
@@ -525,6 +611,7 @@ function strands(R,cx,cy,rx,ry,n,len,c1,c2,a0=0,a1=6.2832,w=2.2,fall=.45){let p1
  return `<path d="${p1}" stroke="${c1}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${p2}" stroke="${c2}" stroke-width="${(w*.7).toFixed(2)}" fill="none" stroke-linecap="round"/>`}
 function rg(P,id,c,a=.3,b=-.34,cx='40%',cy='30%'){return `<radialGradient id="${P}${id}" cx="${cx}" cy="${cy}" r="80%"><stop offset="0" stop-color="${shade(c,a)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,b)}"/></radialGradient>`}
 function earSVG(sp,G,P,side){
+ if(sp.ear==='none'||sp.ear==='crest')return '';
  const t=sp.ear,E=G.E,s=G.es,earC=sp.earC||sp.fur,earIn=sp.earIn||'#f2a7ad';
  let inner='';
  if(t==='pointy')inner=`<path d="M-34 30 L-14 -66 Q18 -44 40 8 Z" fill="url(#${P}E)"/><path d="M-20 18 L-11 -44 Q8 -30 24 6 Z" fill="${earIn}"/><path d="M-14 10 q4 -14 2 -26 M-4 12 q2 -12 6 -22" stroke="${shade(earIn,.5)}" stroke-width="2" fill="none" opacity=".8"/>`;
@@ -558,6 +645,7 @@ function patternHead(sp,G){
  if(p==='panda')return both(`<ellipse cx="${G.exL}" cy="${G.ey+3}" rx="${G.er+11}" ry="${G.er+17}" transform="rotate(32 ${G.exL} ${G.ey+3})" fill="${d}"/>`);
  if(p==='raccoon')return `<path d="M${200-hrx*.92} ${HY-6} Q${G.exL} ${HY-34} 200 ${HY-16} Q${G.exR} ${HY-34} ${200+hrx*.92} ${HY-6} Q${G.exR+10} ${HY+26} 212 ${HY+12} Q200 ${HY+4} 188 ${HY+12} Q${G.exL-10} ${HY+26} ${200-hrx*.92} ${HY-6}Z" fill="${d}"/>`+both(`<ellipse cx="${G.exL}" cy="${G.ey-G.er-14}" rx="16" ry="7" fill="${sp.light}"/>`);
  if(p==='husky')return `<ellipse cx="200" cy="${HY+26}" rx="${hrx*.8}" ry="${hry*.6}" fill="url(#${P_}L)"/><path d="M200 ${HY-hry+20} L188 ${HY-10} Q200 ${HY+5} 212 ${HY-10}Z" fill="url(#${P_}L)" opacity=".0"/>`+both(`<ellipse cx="${G.exL}" cy="${G.ey-G.er-11}" rx="10" ry="6" fill="${sp.light}"/>`);
+ if(p==='turtle')return [[-30,-40,7],[25,-50,6],[40,-15,5],[-45,-5,5],[0,-62,5]].map(([x,y,r])=>`<circle cx="${200+x}" cy="${G.HY+y}" r="${r}" fill="${shade(sp.fur,-.2)}"/>`).join('');
  if(p==='fox')return both(`<ellipse cx="${200-hrx*.56}" cy="${HY+hry*.42}" rx="${hrx*.46}" ry="${hry*.4}" fill="url(#${P_}L)"/>`);
  return ''}
 function animalSVG(sp,o={}){
@@ -571,13 +659,14 @@ function animalSVG(sp,o={}){
  const panda=sp.pat==='panda';
  const hau=panda?`url(#${P}G)`:`url(#${P}F)`;
  const R=rng(hashStr(sp.id)),hi=shade(F,.2),lo=shade(F,-.12),hauC=panda?legC:F,PI=Math.PI;
- const sBody=strands(R,116,362,52,46,60,9,hauC,panda?shade(legC,.2):hi,.55*PI,1.4*PI)+strands(R,284,362,52,46,60,9,hauC,panda?shade(legC,.2):hi,-.4*PI,.45*PI)
+ let sBody=strands(R,116,362,52,46,60,9,hauC,panda?shade(legC,.2):hi,.55*PI,1.4*PI)+strands(R,284,362,52,46,60,9,hauC,panda?shade(legC,.2):hi,-.4*PI,.45*PI)
   +strands(R,200,300,96,104,40,8,F,hi,.8*PI,1.25*PI,1.8)+strands(R,200,300,96,104,40,8,F,hi,-.25*PI,.2*PI,1.8)
   +(panda?'':strands(R,200,272,46,52,40,8,L,shade(L,.25),.1*PI,.9*PI,1.7,1.2));
- const sLeg=strands(R,167,342,22,62,14,6,legC,shade(legC,.2),.7*PI,1.3*PI,1.5,.8);
- const sHead=strands(R,200,HY,hrx,hry,230,8,F,hi,0,2*PI,1.8,.25)+strands(R,200,HY,hrx,hry,14,12,F,hi,1.38*PI,1.62*PI,2,-.3)
+ let sLeg=strands(R,167,342,22,62,14,6,legC,shade(legC,.2),.7*PI,1.3*PI,1.5,.8);
+ let sHead=strands(R,200,HY,hrx,hry,230,8,F,hi,0,2*PI,1.8,.25)+strands(R,200,HY,hrx,hry,14,12,F,hi,1.38*PI,1.62*PI,2,-.3)
   +(sp.ch?strands(R,200-hrx*.74,HY+hry*.36,hrx*.36,hry*.4,34,10,F,hi,.4*PI,1.1*PI,1.8,.6)+strands(R,200+hrx*.74,HY+hry*.36,hrx*.36,hry*.4,34,10,F,hi,-.1*PI,.6*PI,1.8,.6):'')
   +(sp.nose==='pig'||sp.nose==='cow'?'':strands(R,200,G.my,G.mrx,G.mry,44,5,L,shade(L,.25),.05*PI,.95*PI,1.4,.6));
+ if(sp.smooth){sBody='';sLeg='';sHead=''}if(sp.bird){sLeg=''}
  let fur=`<ellipse cx="200" cy="414" rx="150" ry="15" fill="#000" opacity=".22" filter="url(#${P}bl)"/>
  <ellipse cx="200" cy="330" rx="26" ry="70" fill="#000" opacity=".12" filter="url(#${P}bl)"/>
  <ellipse cx="116" cy="362" rx="52" ry="46" fill="${hau}"/><ellipse cx="284" cy="362" rx="52" ry="46" fill="${hau}"/>
@@ -593,9 +682,29 @@ function animalSVG(sp,o={}){
  ${sp.ch?both(`<ellipse cx="${200-hrx*.74}" cy="${HY+hry*.36}" rx="${hrx*.36}" ry="${hry*.4}" transform="rotate(20 ${200-hrx*.74} ${HY+hry*.36})" fill="url(#${P}F)"/>`):''}
  ${sHead}
  ${patternHead(sp,G)}
- ${sp.nose==='pig'?'':`<ellipse cx="200" cy="${G.my}" rx="${G.mrx}" ry="${G.mry}" fill="${sp.nose==='cow'?'#f2b7bd':`url(#${P}L)`}"/>`}
+ ${sp.nose==='pig'||sp.nose==='beak'?'':`<ellipse cx="200" cy="${G.my}" rx="${G.mrx}" ry="${G.mry}" fill="${sp.nose==='cow'?'#f2b7bd':`url(#${P}L)`}"/>`}
  ${G.E.front?earSVG(sp,G,P,0)+earSVG(sp,G,P,1):''}`;
  if(sp.pat==='mane')fur=fur; // mane uses dark gradient
+ if(sp.bird){
+  fur=`<ellipse cx="200" cy="414" rx="120" ry="14" fill="#000" opacity=".22" filter="url(#${P}bl)"/>
+  <path d="M148 ${HY+50} C100 255 96 360 128 400 L272 400 C304 360 300 255 252 ${HY+50} Z" fill="url(#${P}F)"/>
+  <ellipse cx="200" cy="305" rx="56" ry="84" fill="url(#${P}L)"/>${strands(R,200,305,56,84,40,6,L,shade(L,.25),.1*PI,.9*PI,1.6,1)}
+  ${both(`<path d="M152 240 C104 262 96 352 132 404 C152 384 166 320 164 252Z" fill="url(#${P}D)"/><path d="M140 290 q-14 30 -6 70 M150 280 q-8 40 -2 84 M128 330 q0 30 8 50" stroke="${shade(D,-.25)}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M134 392 C150 380 160 360 162 340 C150 360 140 372 134 392Z" fill="#e23b3b"/>`)}
+  <ellipse cx="200" cy="${HY+hry-6}" rx="${hrx*.72}" ry="20" fill="#000" opacity=".2" filter="url(#${P}bl)"/>`;
+  legs=both(`<path d="M180 396 L178 416" stroke="${legC}" stroke-width="8" stroke-linecap="round"/><path d="M178 416 l-13 6 M178 416 l-1 10 M178 416 l12 6" stroke="${legC}" stroke-width="6" stroke-linecap="round"/>`);
+  headFur=[[-16,-20],[0,0],[16,20]].map(([dx,r])=>`<ellipse cx="${200+dx}" cy="${HY-hry-12}" rx="10" ry="30" transform="rotate(${r} ${200+dx} ${HY-hry+12})" fill="url(#${P}F)"/><ellipse cx="${200+dx}" cy="${HY-hry-30}" rx="7" ry="12" transform="rotate(${r} ${200+dx} ${HY-hry+12})" fill="#e23b3b"/>`).join('')+headFur;
+ }
+ if(sp.pat==='turtle'){
+  const sh=`url(#${P}D)`;
+  fur=`<ellipse cx="200" cy="414" rx="150" ry="15" fill="#000" opacity=".22" filter="url(#${P}bl)"/>
+  <ellipse cx="200" cy="318" rx="122" ry="102" fill="${sh}"/><ellipse cx="200" cy="318" rx="122" ry="102" fill="none" stroke="${shade(D,.35)}" stroke-width="8"/>
+  ${[[-80,-40],[80,-40],[-96,20],[96,20],[-70,74],[70,74]].map(([dx,dy])=>`<path d="M${200+dx-20} ${318+dy} l10 -16 h20 l10 16 l-10 16 h-20z" fill="${shade(D,.18)}" stroke="${shade(D,-.3)}" stroke-width="3"/>`).join('')}
+  <ellipse cx="116" cy="372" rx="46" ry="38" fill="url(#${P}F)"/><ellipse cx="284" cy="372" rx="46" ry="38" fill="url(#${P}F)"/>
+  <ellipse cx="98" cy="408" rx="30" ry="12" fill="${shade(F,-.1)}"/><ellipse cx="302" cy="408" rx="30" ry="12" fill="${shade(F,-.1)}"/>
+  <path d="M152 ${HY+48} C116 255 110 360 134 400 L266 400 C290 360 284 255 248 ${HY+48} Z" fill="url(#${P}F)"/>
+  <ellipse cx="200" cy="318" rx="66" ry="84" fill="url(#${P}L)"/><path d="M200 240 V400 M140 290 H260 M136 340 H264 M146 380 H254" stroke="${shade(L,-.3)}" stroke-width="3" fill="none"/>
+  <ellipse cx="200" cy="${HY+hry-6}" rx="${hrx*.72}" ry="18" fill="#000" opacity=".2" filter="url(#${P}bl)"/>`;
+ }
  const dk=shade(F,-.62);
  // eyes
  const eye=(cx,i)=>{const er=G.er,ey=G.ey;const pup=sp.pupil==='s'?`<ellipse cx="${cx}" cy="${ey}" rx="${er*.2}" ry="${er*.8}" fill="#0b0807"/>`:`<circle cx="${cx}" cy="${ey+1}" r="${er*.5}" fill="#0b0807"/>`;
@@ -606,15 +715,18 @@ function animalSVG(sp,o={}){
  const brow=`<path class="brow" d="M${G.exL-G.er} ${G.ey-G.er-5} Q${G.exL} ${G.ey-G.er-12} ${G.exL+G.er*.85} ${G.ey-G.er-16}" stroke="${shade(F,-.5)}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
  const ny=G.ny,nw=G.nw,mb=G.mb;
  let nose='';
- if(sp.nose==='pig')nose=`<ellipse cx="200" cy="${ny+8}" rx="31" ry="22" fill="url(#${P}S)" stroke="${shade(F,-.2)}" stroke-width="2"/><ellipse cx="190" cy="${ny+8}" rx="5" ry="8" fill="#a24d60"/><ellipse cx="210" cy="${ny+8}" rx="5" ry="8" fill="#a24d60"/><ellipse cx="194" cy="${ny-4}" rx="12" ry="4" fill="#fff" opacity=".35"/>`;
+ if(sp.nose==='beak')nose=`<path d="M180 ${ny-14} Q200 ${ny-32} 220 ${ny-14} Q224 ${ny+14} 204 ${ny+32} Q196 ${ny+12} 180 ${ny-14}Z" fill="#f4efe2" stroke="#9a8f7a" stroke-width="2"/><path d="M187 ${ny+6} Q200 ${ny+26} 213 ${ny+6} Q207 ${ny+22} 201 ${ny+24}Z" fill="#4a4a4a"/><circle cx="193" cy="${ny-14}" r="2.5" fill="#8a7f6a"/><circle cx="207" cy="${ny-14}" r="2.5" fill="#8a7f6a"/>`;
+ else if(sp.nose==='turtle')nose=`<circle cx="194" cy="${ny}" r="3" fill="#3d5a2a"/><circle cx="206" cy="${ny}" r="3" fill="#3d5a2a"/>`;
+ else if(sp.nose==='pig')nose=`<ellipse cx="200" cy="${ny+8}" rx="31" ry="22" fill="url(#${P}S)" stroke="${shade(F,-.2)}" stroke-width="2"/><ellipse cx="190" cy="${ny+8}" rx="5" ry="8" fill="#a24d60"/><ellipse cx="210" cy="${ny+8}" rx="5" ry="8" fill="#a24d60"/><ellipse cx="194" cy="${ny-4}" rx="12" ry="4" fill="#fff" opacity=".35"/>`;
  else if(sp.nose==='koala')nose=`<ellipse cx="200" cy="${ny+6}" rx="21" ry="27" fill="url(#${P}N)"/><ellipse cx="193" cy="${ny-8}" rx="7" ry="9" fill="#fff" opacity=".28"/>`;
  else if(sp.nose==='cow')nose=`<ellipse cx="186" cy="${ny+4}" rx="6" ry="8" fill="#9c5560"/><ellipse cx="214" cy="${ny+4}" rx="6" ry="8" fill="#9c5560"/>`;
  else nose=`<path d="M${200-nw} ${ny-5} Q200 ${ny-12} ${200+nw} ${ny-5} Q${200+nw*.7} ${ny+9} 200 ${ny+12} Q${200-nw*.7} ${ny+9} ${200-nw} ${ny-5}Z" fill="url(#${P}N)"/><ellipse cx="${200-nw*.3}" cy="${ny-5}" rx="${nw*.32}" ry="3" fill="#fff" opacity=".5"/>`;
  const ms=shade(sp.nose==='pig'?F:(sp.light),-.55);const mc=sp.pat==='panda'||sp.id==='blackcat'?'#111':'#3b2620';
- const mouth=`<path class="mo" d="M200 ${mb} L200 ${mb+8} M184 ${mb+11} Q192 ${mb+19} 200 ${mb+8} Q208 ${mb+19} 216 ${mb+11}" stroke="${mc}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ let mouth=`<path class="mo" d="M200 ${mb} L200 ${mb+8} M184 ${mb+11} Q192 ${mb+19} 200 ${mb+8} Q208 ${mb+19} 216 ${mb+11}" stroke="${mc}" stroke-width="3" fill="none" stroke-linecap="round"/>
  <path class="ms" d="M200 ${mb} L200 ${mb+10} M185 ${mb+22} Q200 ${mb+9} 215 ${mb+22}" stroke="${mc}" stroke-width="3" fill="none" stroke-linecap="round"/>
  <g class="mh"><path d="M200 ${mb} L200 ${mb+6}" stroke="${mc}" stroke-width="3"/><path d="M180 ${mb+8} Q200 ${mb+4} 220 ${mb+8} Q215 ${mb+36} 200 ${mb+36} Q185 ${mb+36} 180 ${mb+8}Z" fill="#5a1f24"/><ellipse cx="200" cy="${mb+28}" rx="11" ry="8" fill="#ef7f92"/></g>
  <g class="mb"><ellipse cx="200" cy="${mb+20}" rx="32" ry="24" fill="#4a1a22"/>${[-2,-1,0,1,2].map(i=>`<rect x="${200+i*11-5}" y="${mb+1}" width="10" height="12" rx="4" fill="#fffdf3"/>`).join('')}${[-1.5,-.5,.5,1.5].map(i=>`<rect x="${200+i*11-5}" y="${mb+28}" width="10" height="11" rx="4" fill="#fffdf3"/>`).join('')}<ellipse cx="200" cy="${mb+24}" rx="15" ry="6" fill="#e86c80"/></g>`;
+ if(sp.nose==='beak')mouth='<g class="mb"></g>';
  const wh=sp.wh?both(`<path d="M${178} ${G.my+2} Q140 ${G.my-12} ${108} ${G.my-14} M${178} ${G.my+7} Q140 ${G.my+4} ${104} ${G.my+6} M${180} ${G.my+12} Q142 ${G.my+18} ${110} ${G.my+26}" stroke="${sp.wh}" stroke-width="1.6" fill="none" opacity=".85"/><circle cx="186" cy="${G.my+1}" r="1.8" fill="${shade(L,-.45)}"/><circle cx="180" cy="${G.my+8}" r="1.8" fill="${shade(L,-.45)}"/>`):'';
  const blush=both(`<ellipse class="blush" cx="${G.exL-4}" cy="${G.ey+G.er+13}" rx="14" ry="7" fill="#ff6f86" opacity=".26"/><ellipse class="flush" cx="${G.exL-4}" cy="${G.ey+G.er+13}" rx="20" ry="11" fill="#ff2e4f" filter="url(#${P}bl)"/>`);
  const face=`${blush}${eye(G.exL,0)}${eye(G.exR,1)}${both(brow)}${nose}${mouth}${wh}`;
@@ -630,6 +742,7 @@ function tailSVG(sp){
   if(sp.tail==='tuft')t+=`<ellipse cx="366" cy="258" rx="14" ry="18" fill="url(#${P}D)"/>`}
  if(sp.tail==='bushy')t=`<path d="${bushy}" fill="url(#${P}F)"/><path d="M372 286 C362 254 336 256 338 284 C348 292 364 294 372 286Z" fill="url(#${P}L)"/>`;
  if(sp.tail==='ringed')t=`<clipPath id="${P}k"><path d="${bushy}"/></clipPath><path d="${bushy}" fill="url(#${P}F)"/><g clip-path="url(#${P}k)" stroke="${D}" stroke-width="15"><path d="M300 420 L330 360 M330 410 L370 360 M340 340 L390 330 M330 300 L390 300 M330 270 L380 250"/></g>`;
+ if(sp.tail==='feather')t=`<path d="M262 392 Q320 430 372 436 Q330 404 282 378Z" fill="#e23b3b"/><path d="M262 394 Q316 420 360 418 Q326 396 282 382Z" fill="url(#${P}D)"/><path d="M262 396 Q312 412 346 404 Q318 390 284 386Z" fill="url(#${P}F)"/>`;
  if(sp.tail==='puff')t=`<circle cx="304" cy="392" r="24" fill="url(#${P}L)"/>`;
  if(sp.tail==='curly')t=`<path d="M286 380 c22 -4 34 -22 20 -32 c-12 -8 -24 6 -12 14 c8 5 16 -2 12 -8" stroke="url(#${P}F)" stroke-width="8" fill="none" stroke-linecap="round"/>`;
  if(sp.tail==='short')t=`<circle cx="298" cy="394" r="17" fill="url(#${P}F)"/>`;
@@ -708,30 +821,52 @@ const STORIES=[
  {id:'s13',t:'Hamster Lost in the Park',loc:'park',sp:'hamster',pet:'Peanut',cl:'Kid Diya',ce:'👧',call:'My hamster escaped and got stuck in an old cage in the park!',rescue:'trapped',check:['teeth','claws'],obj:'🧷',objN:'safety pin'},
  {id:'s14',t:'Raccoon in the Street Net',loc:'city',sp:'raccoon',pet:'Bandit',cl:'Street Cleaner Ramesh',ce:'🧹',call:'A raccoon got tangled in a net near the bins!',rescue:'net',check:['dirty','fleas'],obj:'🔋',objN:'battery'},
  {id:'s15',t:'Bear Cub in the Avalanche',loc:'snow',sp:'bear',pet:'Bhalu',cl:'Mountain Guide Tenzin',ce:'🧗',call:'A small avalanche buried a bear cub near the hut!',rescue:'snowdrift',check:['thorn','sad'],obj:'🪡',objN:'needle'},
+ {id:'s17',t:'Parrot Tangled in Kite String',loc:'park',sp:'parrot',pet:'Mithu',cl:'Kid Aarav',ce:'👦',call:'A parrot is tangled in a kite string in the park tree! It can\'t fly!',rescue:'net',check:['wound','claws'],obj:'🧵',objN:'piece of string'},
+ {id:'s18',t:'Baby Turtle in Plastic Net',loc:'beach',sp:'turtle',pet:'Kachua',cl:'Lifeguard Neha',ce:'🏊‍♀️',call:'A baby turtle is trapped in a plastic net near the waves!',rescue:'net',check:['wound','eye'],obj:'🧴',objN:'plastic cap'},
  {id:'s16',t:'Dalmatian at the Big Waves',loc:'beach',sp:'dalmatian',pet:'Dotty',cl:'Lifeguard Neha',ce:'🏊‍♀️',call:'A spotty dog got pulled out by the waves! I see her paddling!',rescue:'water',check:['ear','claws'],obj:'🐚',objN:'sharp shell'}
 ];
 const AMB_TYPES={van:{n:'Classic Van'},truck:{n:'Big Truck'},suv:{n:'Rescue Jeep'}};
 const AMB_COL={red:{n:'Red',b:'#e63946',s:'#ffffff'},blue:{n:'Blue',b:'#2f6fde',s:'#ffffff'},yellow:{n:'Yellow',b:'#ffc21a',s:'#e63946'},pink:{n:'Pink',b:'#ff6fa8',s:'#ffffff'},
  green:{n:'Green',b:'#22a65a',s:'#ffffff'},purple:{n:'Purple',b:'#8b5cf6',s:'#ffffff'},white:{n:'White',b:'#f5f7fa',s:'#e63946'},orange:{n:'Orange',b:'#ff8a1f',s:'#ffffff'}};
-const UPG=[{id:'chairs',e:'🛋️',n:'Comfy Chairs',d:'Patients wait 25% longer',cost:[80,180,360]},{id:'bench',e:'🪑',n:'Extra Bench',d:'One more patient can wait',cost:[150,420]},
+const PERS={dog:'Playful & loyal 🎾',cat:'Curious & cuddly 🧶',rabbit:'Shy & gentle 🥕',dalmatian:'Energetic & spotty 🚒',hamster:'Busy & chubby 🌰',pig:'Happy & muddy 🍎',fox:'Clever & quick 🦊',panda:'Calm & sleepy 🎋',koala:'Sleepy & sweet 🌿',bear:'Brave & strong 🍯',tiger:'Bold & stripy 🐯',husky:'Adventurous & noisy ❄️',blackcat:'Mysterious & smart 🌙',raccoon:'Cheeky & sneaky 🍓',lion:'Proud & kind 👑',parrot:'Chatty & colourful 🦜',turtle:'Slow & wise 🐢',calf:'Gentle & sweet 🌾'};
+const EXC={parrot:['ear','teeth','fleas'],turtle:['ear','fleas','teeth','dirty']};
+const DIFF={easy:{n:'Easy',e:'🌱',drive:.7,cone:.3,pat:1.6,max:1},normal:{n:'Normal',e:'⭐',drive:1,cone:.5,pat:1,max:2},hard:{n:'Hard',e:'🔥',drive:1.3,cone:.68,pat:.7,max:3}};
+const dif=()=>DIFF[S.diff]||DIFF.normal;
+const BADGES=[
+ {id:'first_cure',e:'🩺',n:'First Patient',d:'Treat a patient in the hospital',t:()=>S.cured>=1},
+ {id:'cure10',e:'💉',n:'Busy Doctor',d:'Treat 10 patients',t:()=>S.cured>=10},
+ {id:'cure50',e:'🏆',n:'Super Vet',d:'Treat 50 patients',t:()=>S.cured>=50},
+ {id:'first_rescue',e:'🚑',n:'First Rescue',d:'Finish a rescue story',t:()=>S.rescued>=1},
+ {id:'rescue5',e:'🦸',n:'Rescue Hero',d:'Finish 5 rescue stories',t:()=>S.rescued>=5},
+ {id:'all_stories',e:'👑',n:'Rescue Legend',d:'Finish every rescue story',t:()=>STORIES.every(s=>S.stories[s.id])},
+ {id:'three_star',e:'⭐',n:'Perfect Rescue',d:'Get 3 stars in a rescue',t:()=>Object.values(S.stories).some(v=>v>=3)},
+ {id:'surgeon',e:'🔪',n:'Surgeon',d:'Finish an operation',t:()=>S.ops>=1},
+ {id:'safe_driver',e:'🛣️',n:'Safe Driver',d:'Drive without hitting a cone',t:()=>S.cleanDrives>=1},
+ {id:'friend_all',e:'🐾',n:'Friend of All',d:'Help every kind of animal',t:()=>SPECIES.every(s=>S.album[s.id])},
+ {id:'rich',e:'💰',n:'Piggy Bank',d:'Save 500 coins',t:()=>S.coins>=500},
+ {id:'tidy',e:'🧹',n:'Spotless Hospital',d:'Clean the hospital',t:()=>S.cleaned>=1},
+ {id:'streak3',e:'📅',n:'Loyal Doctor',d:'Play 3 days in a row',t:()=>S.streak>=3},
+ {id:'night',e:'🌙',n:'Night Shift',d:'Play a rescue at night',t:()=>S.nightPlay>=1},
+ {id:'lvl5',e:'🏥',n:'Big Hospital',d:'Reach hospital level 5',t:()=>hLevel()>=5}];
+const UPG=[{id:'cleaner',e:'🧑‍🔧',n:'Hire a Cleaner',d:'Hospital gets dirty half as fast',cost:[120,300]},{id:'vet2',e:'🧑‍⚕️',n:'Assistant Vet',d:'+10% coins and extra XP per patient',cost:[150,400]},{id:'chairs',e:'🛋️',n:'Comfy Chairs',d:'Patients wait 25% longer',cost:[80,180,360]},{id:'bench',e:'🪑',n:'Extra Bench',d:'One more patient can wait',cost:[150,420]},
  {id:'beds',e:'🛏️',n:'Ward Beds',d:'One more recovery bed',cost:[140,380]},{id:'tools',e:'✨',n:'Golden Tools',d:'Scrub, scan & hold 30% faster',cost:[100,260,520]},
  {id:'jar',e:'🍪',n:'Treat Jar',d:'+20% coins per cure',cost:[120,300,600]},{id:'nurse',e:'👩‍⚕️',n:'Nurse Helper',d:'Patients arrive faster, ward rest is shorter',cost:[90,240]}];
 const THEMES=[{id:'mint',n:'Mint',a:'#d8f3ec',b:'#bfe9df',cost:0},{id:'sky',n:'Sky',a:'#dcefff',b:'#c3e2fb',cost:100},{id:'peach',n:'Peach',a:'#ffe7dc',b:'#ffd3c2',cost:150},
  {id:'lav',n:'Lavender',a:'#ece4ff',b:'#dacdfb',cost:200},{id:'lemon',n:'Lemon',a:'#fff6cf',b:'#ffeaa1',cost:250},{id:'night',n:'Starry',a:'#2b3355',b:'#1c2240',cost:400}];
 
-const DEF={voice:true,coins:30,cured:0,rescued:0,album:{},upg:{},theme:'mint',themes:['mint'],sound:true,relax:false,ward:[],day:'',streak:0,stories:{},amb:{type:'van',color:'red'}};
+const DEF={hxp:0,badges:{},diff:'normal',clean:100,cleaned:0,ops:0,cleanDrives:0,music:false,vol:.8,dayMode:'auto',weather:'auto',journey:{},nightPlay:0,voice:true,coins:30,cured:0,rescued:0,album:{},upg:{},theme:'mint',themes:['mint'],sound:true,relax:false,ward:[],day:'',streak:0,stories:{},amb:{type:'van',color:'red'}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('pawpals3')||'{}'))}catch(e){S=Object.assign({},DEF)}
-['ward'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.amb||!AMB_TYPES[S.amb.type])S.amb={type:'van',color:'red'};if(!S.stories)S.stories={};
+['ward'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['badges','journey','album','upg','stories'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});if(!S.amb||!AMB_TYPES[S.amb.type])S.amb={type:'van',color:'red'};if(!S.stories)S.stories={};
 function save(){try{localStorage.setItem('pawpals3',JSON.stringify(S))}catch(e){}}
 const up=id=>S.upg[id]||0;
 const spById=id=>SPECIES.find(s=>s.id===id);
 
 // ================= SOUND =================
 let AC=null;
-function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();AC.master=AC.createGain();AC.master.gain.value=S.vol;AC.master.connect(AC.destination)}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
 function tone(f,d=.12,type='sine',v=.15,delay=0,slide=0){if(!S.sound)return;const a=ac();if(!a)return;const t=a.currentTime+delay;
  const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
- g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.master||a.destination);o.start(t);o.stop(t+d+.02)}
 const SFX={tap:()=>tone(660,.06,'triangle',.12),pop:()=>tone(500,.1,'sine',.18,0,900),ok:()=>{tone(660,.1,'triangle',.15);tone(880,.14,'triangle',.15,.09)},
  step:()=>{tone(523,.1,'triangle',.16);tone(659,.1,'triangle',.16,.08);tone(784,.18,'triangle',.16,.16)},bad:()=>{tone(220,.18,'sawtooth',.08,0,140);buzz(80)},
  coin:()=>{[988,1319].forEach((f,i)=>tone(f,.12,'square',.05,i*.07))},win:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.16,'triangle',.15,i*.1))},
@@ -753,6 +888,42 @@ const starTotal=()=>Object.values(S.stories).reduce((a,b)=>a+b,0);
 const RANKS=['Junior Vet','Rescue Vet','Senior Vet','Head Vet','Chief of Medicine','Legendary Vet'];
 const rank=()=>RANKS[Math.min(RANKS.length-1,Math.floor((S.cured+S.rescued*2)/12))];
 function refreshTop(){$('coins').textContent=S.coins;$('coins2').textContent=S.coins;$('starsTot').textContent=starTotal();$('rankTxt').textContent=rank()+' · '+S.rescued+' rescues';$('curedCount').textContent=S.cured+' cured'}
+
+// ================= PROGRESSION: XP, LEVELS, BADGES, NOTIFICATIONS =================
+function hLevel(x){x=x==null?S.hxp:x;return Math.floor(Math.sqrt(x/40))+1}
+function lvlRange(L){return [40*(L-1)*(L-1),40*L*L]}
+function addXP(n){const before=hLevel();S.hxp+=Math.round(n*(1+.1*up('vet2')));save();const after=hLevel();
+ if(after>before){setTimeout(()=>{notify('🏥','Hospital Level '+after+'!','Your hospital is growing — great work!');SFX.win();confetti();speak('Hospital level '+after)},600)}checkBadges()}
+function notify(icon,title,text){const box=$('notifs');const d=document.createElement('div');d.className='notif';d.innerHTML=`<i>${icon}</i><div><b>${title}</b><span>${text||''}</span></div>`;box.appendChild(d);
+ setTimeout(()=>d.classList.add('out'),3400);setTimeout(()=>d.remove(),3900)}
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges[b.id]){let ok=false;try{ok=b.t()}catch(e){}if(ok){S.badges[b.id]=Date.now();save();setTimeout(()=>{notify(b.e,'Badge unlocked: '+b.n,b.d);SFX.coin()},900)}}})}
+function dirty(n){S.clean=Math.max(0,S.clean-n*(up('cleaner')?.5:1));save()}
+// ================= ANIMAL SOUNDS & MUSIC =================
+function animalSound(sp,happy){if(!S.sound)return;const id=sp.id;
+ if(['dog','dalmatian','husky'].includes(id)){tone(happy?520:380,.12,'square',.07,0,happy?300:220);tone(happy?560:360,.14,'square',.07,.18,happy?320:200)}
+ else if(['cat','blackcat'].includes(id)){tone(happy?700:520,.45,'sine',.1,0,happy?950:420)}
+ else if(['tiger','lion','bear'].includes(id)){tone(150,.5,'sawtooth',.07,0,90)}
+ else if(id==='pig'){tone(220,.12,'square',.06,0,160);tone(240,.12,'square',.06,.16,170)}
+ else if(id==='calf'){tone(180,.7,'sawtooth',.06,0,140)}
+ else if(id==='parrot'){[1400,1800,1500,2000].forEach((f,i)=>tone(f,.07,'sine',.07,i*.08))}
+ else if(id==='turtle'){tone(300,.2,'sine',.08,0,260)}
+ else {tone(happy?1300:1000,.1,'sine',.08,0,happy?1700:800);tone(happy?1500:900,.1,'sine',.08,.13)}}
+let musicT=null;const MEL=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
+function musicTick(){if(!S.music||!S.sound||document.hidden||!AC)return;const a=AC,t=a.currentTime;const k=Math.floor(t/0.42)%MEL.length;
+ const o=a.createOscillator(),gg=a.createGain();o.type='triangle';o.frequency.value=MEL[k];gg.gain.setValueAtTime(.0001,t);gg.gain.linearRampToValueAtTime(.03,t+.04);gg.gain.exponentialRampToValueAtTime(.0005,t+.38);o.connect(gg);gg.connect(a.master);o.start(t);o.stop(t+.4);
+ if(k%4===0){const b=a.createOscillator(),bg=a.createGain();b.type='sine';b.frequency.value=MEL[k]/4;bg.gain.setValueAtTime(.025,t);bg.gain.exponentialRampToValueAtTime(.0005,t+1.5);b.connect(bg);bg.connect(a.master);b.start(t);b.stop(t+1.6)}}
+function startMusic(){if(musicT)clearInterval(musicT);musicT=setInterval(musicTick,420)}
+// ================= DAY / NIGHT & WEATHER =================
+function isNight(){if(S.dayMode==='night')return true;if(S.dayMode==='day')return false;const h=new Date().getHours();return h<6||h>=19}
+function applyDayNight(){document.body.classList.toggle('night',isNight())}
+let WX={kind:'none',parts:[]};
+function setWeather(kind){if(S.weather!=='auto'&&kind!=='none')kind=S.weather==='clear'?'none':S.weather;WX.kind=kind;WX.parts=[];const c=$('wx');c.style.display=kind==='none'?'none':'block'}
+function sceneWeather(loc){if(loc==='snow')return 'snow';if(['river','forest','jungle','city','park','farm'].includes(loc)&&Math.random()<.35)return 'rain';return 'none'}
+function wxLoop(){const c=$('wx');if(WX.kind!=='none'){const w=innerWidth,h=innerHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.clearRect(0,0,w,h);
+  const want=WX.kind==='rain'?110:70;while(WX.parts.length<want)WX.parts.push({x:Math.random()*w,y:Math.random()*h,v:WX.kind==='rain'?9+Math.random()*6:1+Math.random()*1.5,s:WX.kind==='rain'?12+Math.random()*10:2+Math.random()*3,d:Math.random()*6});
+  WX.parts.forEach(p=>{p.y+=p.v;if(WX.kind==='snow'){p.d+=.02;p.x+=Math.sin(p.d)*.6}else p.x-=1.5;if(p.y>h){p.y=-20;p.x=Math.random()*w}
+   if(WX.kind==='rain'){x.strokeStyle='rgba(200,225,255,.55)';x.lineWidth=1.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-3,p.y+p.s);x.stroke()}else{x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}})}
+ requestAnimationFrame(wxLoop)}
 function portrait(sp,mood='m-sick'){const u=P3.ok&&P3.snap(sp,mood,true);if(u)return `<img src="${u}" alt="">`;return animalSVG(sp,{crop:true,small:true}).replace('class="av m-sick"',`class="av ${mood}"`)}
 function petURL(sp,mood,crop){return P3.ok&&P3.snap(sp,mood,crop)}
 function svgImg(s){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return i}
@@ -846,9 +1017,34 @@ let tab='stories';
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{SFX.tap();setTab(b.dataset.tab)});
 function setTab(t){tab=t;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
  ['stories','lobby','garage','album','shop'].forEach(k=>$('tab-'+k).style.display=k===t?'':'none');
- if(t==='stories')renderStories();if(t==='lobby'){renderQueue();renderWard();$('deskMsg').innerHTML=pick(DESK)}
+ if(t==='stories'){renderDiff();renderStories()}if(t==='lobby'){renderDash();renderQueue();renderWard();renderBadges();$('deskMsg').innerHTML=pick(DESK)}
  if(t==='garage')renderGarage();if(t==='album')renderAlbum();if(t==='shop')renderShop();refreshTop()}
-function goHome(t){show('home');setTab(t||tab)}
+function goHome(t){show('home');setWeather('none');setTab(t||tab)}
+function renderDiff(){$('diffSeg').innerHTML=Object.keys(DIFF).map(k=>`<button class="${S.diff===k?'on':''}" data-k="${k}">${DIFF[k].e} ${DIFF[k].n}</button>`).join('');
+ $('diffSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{SFX.tap();S.diff=b.dataset.k;save();renderDiff();speak(DIFF[S.diff].n+' level');toast(DIFF[S.diff].e+' '+DIFF[S.diff].n+': '+(S.diff==='easy'?'shorter drives, fewer problems':S.diff==='hard'?'longer drives, more problems':'the normal challenge'))})}
+let lastStats='';
+function renderDash(){const L=hLevel(),[a,b]=lvlRange(L);$('dLvl').textContent=L;$('dRank').textContent='Hospital Level '+L+' · '+rank();
+ $('dXp').style.width=Math.min(100,(S.hxp-a)/(b-a)*100)+'%';$('dXpTxt').textContent=(S.hxp-a)+' / '+(b-a)+' XP to level '+(L+1);
+ const done=STORIES.filter(s=>S.stories[s.id]).length,adm=S.ward.length+(current?1:0);
+ const st=[['🚑',S.rescued,'Rescued'],['🛏️',adm,'Admitted'],['💚',S.cured+S.rescued,'Recovered'],['🆓',Math.max(0,beds()-S.ward.length),'Beds free'],
+  ['🪙',S.coins,'Coins'],['🏥',L,'Level'],['🚨',queue.filter(p=>p.em).length,'Emergencies'],['🎯',Math.round(done/STORIES.length*100)+'%','Missions']];
+ const key=st.map(s=>s[1]).join('|');if(key!==lastStats){const old=lastStats.split('|');$('dStats').innerHTML=st.map((s,i)=>`<div class="stat ${old[i]!==undefined&&old[i]!==String(s[1])?'pop':''}"><i>${s[0]}</i><b>${s[1]}</b><small>${s[2]}</small></div>`).join('');lastStats=key}
+ $('dClean').style.width=S.clean+'%';$('dCleanTxt').textContent=Math.round(S.clean)+'%';$('dClean').closest('.cleanbox').classList.toggle('dirty',S.clean<40);
+ const w=queue.length,em=queue.filter(p=>p.em).length;
+ const rooms=[['reception','🛎️','Reception','Waiting room',w],['emer','🚨','Emergency',em?'Patient waiting!':'All calm',em],['ot','🔪','Operation Theatre','Practise surgery',0],
+  ['recovery','🛏️','Recovery Rooms',S.ward.length+'/'+beds()+' beds',S.ward.filter(r=>Date.now()>=r.ready).length],['feed','🍽️','Feeding Area','Meal time',0],['pharmacy','💊','Pharmacy','Shop & staff',0]];
+ $('hmap').innerHTML=rooms.map(r=>`<div class="room2 ${r[0]==='emer'&&em?'alert':''}" data-r="${r[0]}"><i>${r[1]}</i><b>${r[2]}</b><small>${r[3]}</small>${r[4]?`<span class="cnt">${r[4]}</span>`:''}</div>`).join('');
+ $('hmap').querySelectorAll('.room2').forEach(el=>el.onclick=()=>{SFX.tap();roomGo(el.dataset.r)})}
+function practicePet(){return {sp:pick(SPECIES),name:pick(NAMES),ails:[],obj:pick(['🔩','🪙','🔑','🧷','🍬'])}}
+function roomGo(r){
+ if(r==='reception'){$('waitSec').scrollIntoView({behavior:'smooth'});return}
+ if(r==='emer'){const p=queue.find(q=>q.em);if(p)startExam(p,{theme:'clinic'});else toast('No emergencies right now 😊');return}
+ if(r==='recovery'){$('wardSec').scrollIntoView({behavior:'smooth'});return}
+ if(r==='pharmacy'){setTab('shop');return}
+ const p=practicePet();
+ if(r==='ot')return startExam(p,{theme:'ot',ails:['surgery'],title:'Operation Theatre',onDone:()=>{addXP(25);S.coins+=30;save();goHome('lobby');notify('🔪','Operation success!','+30 coins')}});
+ if(r==='feed')return startExam(p,{theme:'feed',ails:['meal'],title:'Feeding Area',onDone:()=>{addXP(10);S.coins+=10;save();goHome('lobby');notify('🍽️','Yummy!',p.name+' loved the meal · +10 coins')}})}
+function renderBadges(){let n=0;$('badges').innerHTML=BADGES.map(b=>{const on=!!S.badges[b.id];if(on)n++;return `<div class="bdg ${on?'on':'off'}"><i>${b.e}</i><b>${b.n}</b><small>${b.d}</small></div>`}).join('');$('badgeCount').textContent=n+' / '+BADGES.length}
 const LDECO={farm:['🌾','🐓','🚜'],river:['🌊','🐟','🛶'],beach:['🌴','🐚','⛱️'],forest:['🌲','🍄','🦉'],snow:['⛄','🏔️','❄️'],park:['🌳','🎠','🌷'],jungle:['🌴','🦜','🍌'],city:['🏙️','🚦','🏪']};
 function renderStories(){const L=$('storyList');let done=0;const n=STORIES.length,gap=170,top=110,H=top+n*gap;
  const pts=STORIES.map((st,i)=>({x:50+30*Math.sin(i*1.15),y:top+i*gap}));
@@ -869,7 +1065,10 @@ function renderGarage(){const a=S.amb;$('gPrev').innerHTML=ambSVG(a.type,a.color
 function renderAlbum(){const g=$('albumGrid');let met=0;
  g.innerHTML=SPECIES.map(s=>{const c=S.album[s.id]||0;if(c)met++;return `<div class="acard" data-id="${s.id}"><div class="face mini">${portrait(s,c?'m-happy':'m-ok')}</div><b>${s.n}</b><small>${c?c+' helped':'Not helped yet'}</small></div>`}).join('');
  $('albumCount').textContent=met+' / '+SPECIES.length+' helped';
- g.querySelectorAll('.acard').forEach(c=>c.onclick=()=>{if(!P3.ok)return;SFX.pop();const sp=spById(c.dataset.id);modal(`<h2>${sp.n}</h2><div class="viewer" id="viewer"></div><p>👆 Drag to spin ${sp.n} around!</p><button class="big" id="vClose">Close</button>`);const vp=P3.live($('viewer'),sp,{drag:true,spin:.35});vp.cl.remove('m-sick');vp.cl.add('m-happy');speak(sp.n);$('vClose').onclick=()=>{SFX.tap();closeModal()}})}
+ g.querySelectorAll('.acard').forEach(c=>c.onclick=()=>{SFX.pop();const sp=spById(c.dataset.id),n=S.album[sp.id]||0,jr=S.journey[sp.id]||[];
+  modal(`<div class="profile"><div class="face">${portrait(sp,n?'m-happy':'m-ok')}</div><h2>${sp.n}</h2><div class="ptags"><span>${PERS[sp.id]||'Lovely friend'}</span><span>Favourite: ${sp.f}</span><span>${n?'💚 Healthy':'🩺 Needs a check-up'}</span></div>
+  <p style="margin:4px 0">${n?`Helped ${n} time${n>1?'s':''}. Recovery journey:`:'Not treated yet — find this friend in a rescue or the hospital!'}</p><div class="journey">${jr.map(a=>`<span title="${AIL[a]?AIL[a].n:''}">${AIL[a]?AIL[a].i:''}</span>`).join('')||''}</div>
+  <button class="big" id="vClose">Close</button></div>`);speak(sp.n+'. '+(PERS[sp.id]||''));animalSound(sp,true);$('vClose').onclick=()=>{SFX.tap();closeModal()}})}
 function renderShop(){const L=$('shopList');L.innerHTML='';
  UPG.forEach(u=>{const lv=up(u.id),max=u.cost.length,cost=u.cost[lv];const d=document.createElement('div');d.className='sitem';
   d.innerHTML=`<div class="e">${u.e}</div><div class="st"><b>${u.n}</b><small>${u.d}</small><div class="lvdots">${u.cost.map((_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div></div><button class="buy" ${lv>=max||S.coins<cost?'disabled':''}>${lv>=max?'MAX':'🪙 '+cost}</button>`;
@@ -879,14 +1078,25 @@ function renderShop(){const L=$('shopList');L.innerHTML='';
   d.innerHTML=`<div class="sw" style="background:linear-gradient(180deg,${t.a},${t.b})"></div>${t.n}<br><span style="color:#6b7a90">${own?(S.theme===t.id?'Using':'Owned'):'🪙 '+t.cost}</span>`;
   d.onclick=()=>{if(!own){if(S.coins<t.cost){SFX.bad();toast('Need more coins 🪙');return}S.coins-=t.cost;S.themes.push(t.id);SFX.coin()}else SFX.tap();S.theme=t.id;save();applyTheme();refreshTop();renderShop()};T.appendChild(d)})}
 $('setBtn').onclick=()=>{SFX.tap();openSettings()};
+$('cleanBtn').onclick=()=>{SFX.tap();if(S.clean>=95){toast('The hospital is already sparkling ✨');return}
+ startExam({sp:spById('dog'),name:'Buddy',ails:[]},{theme:'clinic',ails:['trash','spill'],happy:1,title:'Clean the Hospital',onDone:()=>{S.clean=100;S.cleaned++;save();addXP(15);goHome('lobby');notify('🧹','Hospital is spotless!','Patients love a clean hospital')}})};
 function openSettings(){
  modal(`<h2>⚙️ Settings</h2><div class="row">🔊 Sound & vibration<div class="sw2 ${S.sound?'on':''}" id="sSound"></div></div><div class="row"><span>🗣️ Read steps aloud<br><small style="color:#6b7a90;font-weight:600">For kids who can't read yet</small></span><div class="sw2 ${S.voice!==false?'on':''}" id="sVoice"></div></div>
+ <div class="row"><span>🎵 Music</span><div class="sw2 ${S.music?'on':''}" id="sMusic"></div></div>
+ <div class="row" style="display:block">🔉 Volume <input class="vol" id="sVol" type="range" min="0" max="100" value="${Math.round(S.vol*100)}"></div>
+ <div class="row"><span>🌗 Day / Night</span><select id="sDay" style="font:inherit;border-radius:10px;padding:4px"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select></div>
+ <div class="row"><span>🌦️ Weather</span><select id="sWx" style="font:inherit;border-radius:10px;padding:4px"><option value="auto">Auto</option><option value="clear">Sunny</option><option value="rain">Rain</option><option value="snow">Snow</option></select></div>
  <div class="row"><span>😌 Relax mode<br><small style="color:#6b7a90;font-weight:600">Hospital patients never leave</small></span><div class="sw2 ${S.relax?'on':''}" id="sRelax"></div></div>
  <button class="ghost" id="sReset">Restart everything</button><br><button class="big" style="margin-top:14px" id="sClose">Done</button>`);
  $('sSound').onclick=e=>{S.sound=!S.sound;e.target.classList.toggle('on',S.sound);save();SFX.tap()};
  $('sVoice').onclick=e=>{S.voice=S.voice===false;e.target.classList.toggle('on',S.voice!==false);save();speak('Voice on')};$('sRelax').onclick=e=>{S.relax=!S.relax;e.target.classList.toggle('on',S.relax);save();SFX.tap();updateTimers()};
  $('sReset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Tap again to erase all progress';return}
   S=JSON.parse(JSON.stringify(DEF));save();applyTheme();queue=[];spawnT=2;refreshTop();closeModal();setTab('stories')};
+ $('sDay').value=S.dayMode;$('sWx').value=S.weather;
+ $('sMusic').onclick=e=>{S.music=!S.music;e.target.classList.toggle('on',S.music);save();ac();SFX.tap()};
+ $('sVol').oninput=e=>{S.vol=e.target.value/100;if(AC&&AC.master)AC.master.gain.value=S.vol;save()};$('sVol').onchange=()=>SFX.ok();
+ $('sDay').onchange=e=>{S.dayMode=e.target.value;save();applyDayNight();if(isNight())checkBadges()};
+ $('sWx').onchange=e=>{S.weather=e.target.value;save();toast('Weather shows during outdoor rescues')};
  $('sClose').onclick=closeModal}
 function modal(html){$('modal').innerHTML=html;$('ov').classList.add('on')}
 function closeModal(){$('ov').classList.remove('on')}
@@ -895,9 +1105,9 @@ function closeModal(){$('ov').classList.remove('on')}
 let queue=[],spawnT=2,current=null,started=false;
 const slots=()=>3+up('bench'),beds=()=>2+up('beds');
 const CLINIC=Object.keys(AIL).filter(k=>AIL[k].c==='clinic');
-function newPatient(){const sp=pick(SPECIES),al=CLINIC.slice();
- const n=1+(Math.random()<.5?1:0)+(Math.random()<.25?1:0);const ails=[];while(ails.length<n)ails.push(al.splice(Math.floor(Math.random()*al.length),1)[0]);
- const em=S.cured>0&&Math.random()<.2;const pmax=(100+Math.random()*40)*(1+.25*up('chairs'))*(em?.6:1);
+function newPatient(){const sp=pick(SPECIES),al=CLINIC.filter(k=>!(EXC[sp.id]||[]).includes(k));
+ const n=Math.min(dif().max,1+(Math.random()<.55?1:0)+(Math.random()<.3?1:0));const ails=[];while(ails.length<n)ails.push(al.splice(Math.floor(Math.random()*al.length),1)[0]);
+ const em=S.cured>0&&Math.random()<.2;const pmax=(100+Math.random()*40)*(1+.25*up('chairs'))*(em?.6:1)*dif().pat;
  return {sp,name:pick(NAMES),ails,pat:pmax,pmax,em,svg:portrait(sp)}}
 function patCol(f){return S.relax?'#2fbf71':f>.5?'#2fbf71':f>.25?'#ffb020':'#ff4d5e'}
 function renderQueue(){const q=$('queue');q.innerHTML='';
@@ -911,13 +1121,13 @@ function renderWard(){const w=$('ward');w.innerHTML='';const now=Date.now();
   if(ready)d.querySelector('.treat').onclick=()=>{S.coins+=r.coins;S.ward.splice(idx,1);save();SFX.coin();toast('💖 '+r.name+' went home happy! +'+r.coins+' 🪙');refreshTop();renderWard()};r.el=d;w.appendChild(d)});
  for(let i=S.ward.length;i<beds();i++){const e=document.createElement('div');e.className='empty';e.innerHTML='🛏️ Empty bed';w.appendChild(e)}
  $('wardCount').textContent=S.ward.length+' / '+beds()+' beds'}
-function updateTimers(){queue.forEach(p=>{if(!p.el)return;const i=p.el.querySelector('.pat i');const f=p.pat/p.pmax;i.style.width=(S.relax?100:f*100)+'%';i.style.background=patCol(f)});
+function updateTimers(){if($('home').classList.contains('on')&&tab==='lobby')renderDash();queue.forEach(p=>{if(!p.el)return;const i=p.el.querySelector('.pat i');const f=p.pat/p.pmax;i.style.width=(S.relax?100:f*100)+'%';i.style.background=patCol(f)});
  if($('home').classList.contains('on')&&tab==='lobby'){const now=Date.now();let re=false;S.ward.forEach(r=>{const ready=now>=r.ready;if(ready!==!!r.wasReady){r.wasReady=ready;re=true}else if(r.el&&!ready){const i=r.el.querySelector('.pat i');if(i)i.style.width=Math.min(100,(1-(r.ready-now)/(r.dur||1))*100)+'%'}});if(re){renderWard();SFX.pop()}}}
 const DESK=['Tip: use 💡 Hint if you are not sure which tool to use.','🚑 Emergencies pay double — treat them first!','Send healed pets home from the Recovery Ward for bonus coins.','Fewer mistakes = more ⭐ stars!','Try a Rescue Story to drive the ambulance!'];
 let lastTick=performance.now(),secAcc=0;
 function tick(now){const dt=Math.min(.25,(now-lastTick)/1000);lastTick=now;
  if(started){
-  if(queue.length<slots()){spawnT-=dt;if(spawnT<=0){const p=newPatient();queue.push(p);spawnT=rnd(6,11)*(1-.2*up('nurse'));if(tab==='lobby'&&$('home').classList.contains('on')){renderQueue();p.em?SFX.siren():SFX.pop()}}}
+  if(queue.length<slots()){spawnT-=dt;if(spawnT<=0){const p=newPatient();queue.push(p);spawnT=rnd(6,11)*(1-.2*up('nurse'));if(tab==='lobby'&&$('home').classList.contains('on')){renderQueue();p.em?SFX.siren():SFX.pop()}if(p.em&&$('home').classList.contains('on'))notify('🚑','Emergency!',p.name+' the '+p.sp.n+' needs help fast');}}
   if(!S.relax&&!story){let gone=null;queue.forEach(p=>{if(p!==current){p.pat-=dt;if(p.pat<=0)gone=p}});
    if(gone){queue=queue.filter(p=>p!==gone);if($('home').classList.contains('on')&&tab==='lobby'){renderQueue();toast(gone.name+' the '+gone.sp.n+' got tired of waiting 😢')}}}
   secAcc+=dt;if(secAcc>=1){secAcc=0;updateTimers()}
@@ -926,10 +1136,10 @@ function tick(now){const dt=Math.min(.25,(now-lastTick)/1000);lastTick=now;
 
 // ================= DRIVING =================
 let drv=null;
-function startDrive(o){show('drive');renderPhases('dPh');
+function startDrive(o){show('drive');renderPhases('dPh');setWeather(story&&story.wx&&o.scene!=='city'?story.wx:'none');
  const cv=$('dcv'),r=$('drive').getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;
  drv=Object.assign({W:r.width,H:r.height,dpr,x:0,v:0,lane:1,ly:1,obs:[],next:r.width*1.1,coins:0,hits:0,shake:0,arr:false,t:0,boost:0,last:performance.now(),dust:[]},o);
- drv.D=drv.W*o.dist;drv.img=svgImg(ambSVG(S.amb.type,S.amb.color));drv.rimg=null;if(o.rider){const u=petURL(o.rider,o.riderMood||'m-sick',true);if(u){drv.rimg=new Image();drv.rimg.src=u}else drv.rimg=svgImg(portrait(o.rider,o.riderMood||'m-sick'))}
+ drv.D=drv.W*o.dist*dif().drive;drv.img=svgImg(ambSVG(S.amb.type,S.amb.color));drv.rimg=null;if(o.rider){const u=petURL(o.rider,o.riderMood||'m-sick',true);if(u){drv.rimg=new Image();drv.rimg.src=u}else drv.rimg=svgImg(portrait(o.rider,o.riderMood||'m-sick'))}
  $('dTitle').textContent=o.title;$('dCoins').textContent=0;$('arrive').style.display='none';SFX.siren();requestAnimationFrame(driveLoop)}
 $('dcv').addEventListener('pointerdown',e=>{if(!drv||drv.arr)return;ac();const r=$('dcv').getBoundingClientRect();const y=(e.clientY-r.top)/r.height;drv.lane=y<.78?0:1;SFX.tap()});
 $('dSiren').onclick=()=>{ac();SFX.siren();if(drv)drv.siren=2.5};
@@ -939,7 +1149,7 @@ function laneY(d,l){return d.H*(.70+.15*l)}
 function hash(k){const s=Math.sin(k*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 function driveLoop(now){const d=drv;if(!d)return;const dt=Math.max(0,Math.min(.05,(now-d.last)/1000));d.last=now;d.t+=dt;
  if(!d.arr){const target=d.W*(d.boost>0?1.7:1.05);d.boost-=dt;d.v+=(target-d.v)*Math.min(1,dt*1.6);d.x+=d.v*dt;
-  if(d.x+d.W>d.next&&d.next<d.D-d.W*.4){const l=Math.random()<.5?0:1;d.obs.push({wx:d.next+d.W*.2,lane:l,type:Math.random()<.5?'cone':'coin'});if(Math.random()<.5)d.obs.push({wx:d.next+d.W*.2,lane:1-l,type:'coin'});d.next+=d.W*rnd(.6,1)}
+  if(d.x+d.W>d.next&&d.next<d.D-d.W*.4){const l=Math.random()<.5?0:1;d.obs.push({wx:d.next+d.W*.2,lane:l,type:Math.random()<dif().cone?'cone':'coin'});if(Math.random()<.5)d.obs.push({wx:d.next+d.W*.2,lane:1-l,type:'coin'});d.next+=d.W*rnd(.6,1)}
   if(d.x>=d.D){d.arr=true;d.v=0;arrive()}}
  d.ly+=(d.lane-d.ly)*Math.min(1,dt*9);d.shake=Math.max(0,d.shake-dt);d.siren=Math.max(0,(d.siren||0)-dt);
  const aw=Math.min(d.W*.46,250),ax=d.W*.08,ah=aw*150/260;
@@ -976,7 +1186,9 @@ function drawDrive(d,aw,ax,ah){const c=$('dcv').getContext('2d'),W=d.W,H=d.H,L=L
  if(d.rimg&&d.rimg.complete){const w=AMB_WIN[S.amb.type],s=aw/260;c.save();c.beginPath();c.rect(ax+w[0]*s,y+w[1]*s,w[2]*s,w[3]*s);c.clip();c.fillStyle='#bfe6ff';c.fillRect(ax+w[0]*s,y+w[1]*s,w[2]*s,w[3]*s);c.drawImage(d.rimg,ax+(w[0]-4)*s,y+(w[1]-2)*s,(w[2]+8)*s,(w[2]+8)*s);c.restore()}
  const fl=Math.abs(Math.floor(d.t*(d.siren>0?10:5)))%2,lp=AMB_LIGHTS[S.amb.type],s=aw/260;
  const glow=(x,y2,col)=>{const g=c.createRadialGradient(x,y2,0,x,y2,30);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y2,30,0,7);c.fill()};
- glow(ax+lp[fl][0]*s,y+lp[fl][1]*s,fl?'rgba(80,140,255,.9)':'rgba(255,60,60,.9)')}
+ glow(ax+lp[fl][0]*s,y+lp[fl][1]*s,fl?'rgba(80,140,255,.9)':'rgba(255,60,60,.9)');
+ if(document.body.classList.contains('night')){c.fillStyle='rgba(12,20,60,.42)';c.fillRect(0,0,W,H);c.fillStyle='#fff';for(let i=0;i<40;i++){c.globalAlpha=.4+.6*Math.abs(Math.sin(d.t+i));c.fillRect((i*97)%W,(i*53)%(H*.45),2,2)}c.globalAlpha=1;
+  const hx=ax+aw*.97,hy=y+ah*.66,gr=c.createLinearGradient(hx,0,hx+W*.5,0);gr.addColorStop(0,'rgba(255,240,170,.55)');gr.addColorStop(1,'rgba(255,240,170,0)');c.fillStyle=gr;c.beginPath();c.moveTo(hx,hy-6);c.lineTo(hx+W*.55,hy-50);c.lineTo(hx+W*.55,hy+50);c.closePath();c.fill();glow(ax+lp[fl][0]*s,y+lp[fl][1]*s,fl?'rgba(80,140,255,.9)':'rgba(255,60,60,.9)')}}
 function drawProp(c,type,x,by,s,k){c.save();c.translate(x,by);c.scale(s,s);
  if(type==='building'){const h=90+hash(k)*90,col=['#c7d2e0','#aebdd0','#d4dce8','#b8c6d8'][k&3];c.fillStyle=col;c.fillRect(-35,-h,70,h);c.fillStyle='#fff8d6cc';for(let r=0;r<Math.floor(h/28)-1;r++)for(let j=0;j<3;j++)c.fillRect(-26+j*20,-h+12+r*28,12,15)}
  else if(type==='pine'||type==='snowpine'){c.fillStyle='#6b4a2e';c.fillRect(-4,-14,8,14);c.fillStyle=type==='snowpine'?'#3f7d5a':'#2f7048';c.beginPath();c.moveTo(0,-90);c.lineTo(28,-14);c.lineTo(-28,-14);c.fill();if(type==='snowpine'){c.fillStyle='#fff';c.beginPath();c.moveTo(0,-90);c.lineTo(11,-60);c.lineTo(-11,-60);c.fill()}}
@@ -989,16 +1201,17 @@ function drawDest(c,d,x,by){c.save();c.translate(x,by);
   c.fillStyle='#e63946';c.fillRect(84,-206,32,52);c.fillRect(74,-196,52,32);c.fillStyle='#fff';c.fillRect(94,-200,12,40);c.fillRect(80,-186,40,12);c.fillStyle='#8cc8f0';c.fillRect(70,-46,60,46)}
  else{c.fillStyle='#8a6238';c.fillRect(10,-80,8,80);c.fillStyle='#ffd166';c.fillRect(-30,-100,110,36);c.fillStyle='#24324a';c.font='900 14px system-ui';c.fillText('📍 '+(LOCS[d.dest]||LOCS.park).n,-24,-77)}
  c.restore()}
-function arrive(){const d=drv;const a=$('arrive');a.innerHTML=d.arriveTxt+(d.hits?`<br><small style="color:#6b7a90;font-size:13px">Bumped ${d.hits} cone${d.hits>1?'s':''}</small>`:'');a.style.display='block';SFX.step();
+function arrive(){const d=drv;if(!d.hits){S.cleanDrives++;checkBadges()}const a=$('arrive');a.innerHTML=d.arriveTxt+(d.hits?`<br><small style="color:#6b7a90;font-size:13px">Bumped ${d.hits} cone${d.hits>1?'s':''}</small>`:'');a.style.display='block';SFX.step();
  setTimeout(()=>{if(drv!==d)return;drv=null;save();d.onDone()},1500)}
 
 // ================= STORY =================
 let story=null,skipPop=false;
 const PH=[{k:'call',i:'📞'},{k:'drive',i:'🚑'},{k:'rescue',i:'🆘'},{k:'back',i:'🏥'},{k:'check',i:'🩺'},{k:'op',i:'🔪'},{k:'feed',i:'🍖'},{k:'home',i:'🏡'},{k:'clean',i:'🧹'}];
 function renderPhases(id){const el=$(id);if(!story){el.style.display='none';return}el.style.display='';el.innerHTML=PH.map((p,i)=>`<i class="${i<story.ph?'done':i===story.ph?'cur':''}">${p.i}</i>`).join('')}
-function startStory(st){ac();story={st,sp:spById(st.sp),ph:0,mistakes:0,t0:Date.now(),coins0:S.coins};try{history.pushState({s:'story'},'')}catch(e){}runPhase()}
+function startStory(st){ac();story={st,sp:spById(st.sp),ph:0,mistakes:0,t0:Date.now(),coins0:S.coins,wx:sceneWeather(st.loc)};try{history.pushState({s:'story'},'')}catch(e){}runPhase()}
 function nextPhase(){story.ph++;runPhase()}
 function narr(html,btn,cb,cls='big'){modal(html+`<button class="${cls}" id="nBtn">${btn}</button>`);setTimeout(()=>speak($('modal').querySelector('h2').textContent+'. '+($('modal').querySelector('p')||{textContent:''}).textContent),250);$('nBtn').onclick=()=>{SFX.tap();closeModal();cb()}}
+function storyChecks(st){if(story&&story.checks)return story.checks;let c=st.check.slice();if(S.diff==='easy')c=c.slice(0,1);if(S.diff==='hard'){const ex=CLINIC.filter(k=>!c.includes(k)&&!(EXC[st.sp]||[]).includes(k)&&k!=='fleas');c.push(pick(ex))}if(story)story.checks=c;return c}
 function storyPatient(){return {sp:story.sp,name:story.st.pet,ails:[],obj:story.st.obj}}
 function runPhase(){const st=story.st,sp=story.sp,pet=st.pet,loc=LOCS[st.loc],k=PH[story.ph]&&PH[story.ph].k;
  if(k==='call'){SFX.ring();modal(`<div style="font-size:50px">📞</div><h2>Emergency Call!</h2><div class="callbox"><div class="who2">${st.ce}</div><div><b>${st.cl} · ${loc.n}</b><p>"${st.call}"</p></div></div>
@@ -1008,14 +1221,14 @@ function runPhase(){const st=story.st,sp=story.sp,pet=st.pet,loc=LOCS[st.loc],k=
  if(k==='drive')return startDrive({title:'Drive to '+loc.n,dist:15,scene:st.loc,dest:st.loc,arriveTxt:'📍 Arrived at '+loc.n+'!',onDone:nextPhase});
  if(k==='rescue')return narr(`<div style="font-size:46px">🆘</div><h2>${pet} needs you!</h2><p>${pet} the ${sp.n} is <b>${AIL[st.rescue].n.toLowerCase()}</b> at ${loc.n}. Free ${pet}, then lift onto the stretcher.</p>`,'Start rescue',()=>startExam(storyPatient(),{theme:st.loc,ails:[st.rescue,'board'],title:'Rescue at '+loc.n,onDone:nextPhase}));
  if(k==='back')return startDrive({title:'Rush '+pet+' to the hospital',dist:11,scene:'city',dest:'hospital',rider:sp,arriveTxt:'🏥 Reached the hospital!',onDone:nextPhase});
- if(k==='check')return narr(`<div style="font-size:46px">🩺</div><h2>Check-up time</h2><p>Dr. Paws examines ${pet}: ${st.check.map(a=>AIL[a].i+' '+AIL[a].n).join(' and ')}.</p>`,'Start check-up',()=>startExam(storyPatient(),{theme:'clinic',ails:st.check,title:'Check-up',onDone:nextPhase}));
+ if(k==='check')return narr(`<div style="font-size:46px">🩺</div><h2>Check-up time</h2><p>Dr. Paws examines ${pet}: ${storyChecks(st).map(a=>AIL[a].i+' '+AIL[a].n).join(' and ')}.</p>`,'Start check-up',()=>startExam(storyPatient(),{theme:'clinic',ails:storyChecks(st),title:'Check-up',onDone:nextPhase}));
  if(k==='op')return narr(`<div style="font-size:46px">🔪</div><h2>Operation needed!</h2><p>The X-ray shows ${pet} swallowed a <b>${st.objN}</b> ${st.obj}. Let's go to the <b>Operation Theatre</b>.</p>`,'Enter theatre',()=>startExam(storyPatient(),{theme:'ot',ails:['surgery'],title:'Operation Theatre',onDone:nextPhase}),'big blue');
  if(k==='feed')return narr(`<div style="font-size:46px">🍖</div><h2>${pet} is awake & hungry!</h2><p>Give ${pet} a healthy meal — ${sp.f} is ${pet}'s favourite. Don't give junk food!</p>`,'Meal time',()=>startExam(storyPatient(),{theme:'feed',ails:['meal'],title:'Meal Time',onDone:nextPhase}));
  if(k==='home')return startDrive({title:'Take '+pet+' home to '+loc.n,dist:8,scene:st.loc,dest:st.loc,rider:sp,riderMood:'m-happy',arriveTxt:'🏡 '+pet+' is home!',onDone:nextPhase});
  if(k==='clean')return narr(`<div style="font-size:46px">🧹</div><h2>Clean up ${loc.n}</h2><p>Litter and puddles caused the trouble. Clean the place and plant a tree so ${pet} stays safe!</p>`,'Start cleaning',()=>startExam(storyPatient(),{theme:st.loc,ails:['trash','spill','plant'],title:'Clean '+loc.n,happy:1,onDone:nextPhase}));
  finishStory()}
 function finishStory(){const st=story.st,sp=story.sp,m=story.mistakes,stars=m<=2?3:m<=6?2:1,coins=60+stars*20;
- S.coins+=coins;S.rescued++;S.album[sp.id]=(S.album[sp.id]||0)+1;S.stories[st.id]=Math.max(S.stories[st.id]||0,stars);save();refreshTop();SFX.win();confetti();
+ S.coins+=coins;S.rescued++;S.album[sp.id]=(S.album[sp.id]||0)+1;S.stories[st.id]=Math.max(S.stories[st.id]||0,stars);S.journey[sp.id]=(S.journey[sp.id]||[]).concat([st.rescue].concat(story.checks||st.check,['surgery','meal'])).slice(-12);if(isNight())S.nightPlay++;dirty(5);save();addXP(60+stars*15);refreshTop();SFX.win();confetti();animalSound(sp,true);setWeather('none');
  const loc=LOCS[st.loc];
  modal(`<h2>Rescue complete!</h2><div class="postcard"><div class="room">${sceneSVG(st.loc)}</div><div class="pc">${P3.ok?`<img src="${petURL(sp,'m-happy',false)}">`:tailSVG(sp)+animalSVG(sp).replace('m-sick','m-happy')}</div></div>
   <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">⭐</span>`).join('')}</div>
@@ -1091,6 +1304,8 @@ function startExam(p,o={}){
  const w=$('avw');w.className='avw sick';w.style.opacity='';if(P3.ok){[...w.children].forEach(c=>{if(!c.classList.contains('p3c'))c.remove()});const pet=P3.live(w,p.sp);ex.svg={classList:pet.cl}}else{w.innerHTML=tailSVG(p.sp)+animalSVG(p.sp);ex.svg=w.querySelector('.av')}
  if(th==='feed')addDecor('bowl',fr(330,420)).textContent='🥣';
  renderTasks();renderTargets();renderPhases('ePh');show('exam');$('exam').classList.add('on');
+ if(LOCS[th])setWeather(story&&story.wx?story.wx:sceneWeather(th));else{setWeather('none');openDoors()}
+ w.classList.add(isLoc?'enter2':'enter');setTimeout(()=>w.classList.remove('enter','enter2'),950);setTimeout(()=>animalSound(p.sp,!!o.happy),500);
  if(!story){try{history.pushState({s:'exam'},'')}catch(e){}}
  setTimeout(()=>toast('👇 Use the '+toolEmoji(ex&&ex.tool||'sponge')+' on '+p.name+'!',2200),350)}
 function toolsAvail(){const cats=new Set(ex.inst.map(i=>AIL[i.type].c)),set=[];const add=t=>{if(!set.includes(t))set.push(t)};
@@ -1120,6 +1335,8 @@ function renderTargets(){const L=$('targets');L.innerHTML='';const ct=curTool();
   d.style.left=t.x*100+'%';d.style.top=t.y*100+'%';if(t.emo)d.textContent=t.emo;
   if(t.base)d.style.transform=`${t.base} rotate(${t.rot||0}deg)`;
   if(t.mode==='rub'&&t.kind!=='ring'&&t.kind!=='cutdot')d.style.opacity=.35+.65*t.hp/t.max;t.el=d;L.appendChild(d)})});placeGuide()}
+function openDoors(){const l=$('doorL'),r=$('doorR');l.classList.add('shut');r.classList.add('shut');void l.offsetWidth;tone(200,.5,'sine',.05,0,120);
+ setTimeout(()=>{l.classList.remove('shut');r.classList.remove('shut')},250)}
 function placeGuide(){const g=$('guide');if(!ex||!examOn||ex.down){g.style.display='none';return}const a=activeInst()[0];const t=a&&a.targets.find(x=>x.hp>0);if(!t){g.style.display='none';return}
  g.style.display='block';g.style.left=t.x*100+'%';g.style.top=t.y*100+'%';g.textContent=t.mode==='rub'||t.mode==='scan'?'👆':t.mode==='hold'?'👇':t.mode==='pull'?'👉':'👆'}
 function addDecor(cls,p,rot,layer){const d=document.createElement('div');d.className='t '+cls;d.style.left=p.x*100+'%';d.style.top=p.y*100+'%';if(rot!=null)d.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;$(layer||'decor').appendChild(d);return d}
@@ -1200,6 +1417,7 @@ function afterHit(inst){
  if(k==='snowdrift'&&s===0)clearDec(inst);
  if(k==='snowdrift'&&s===1)addDecor('blanket',fr(200,280));
  if(k==='board'){$('avw').classList.add('board');fx('🛏️',.5,.5)}
+ if(k==='surgery'&&s===5){S.ops++;save();checkBadges()}
  if(k==='surgery'){if(s===0){ex.svg.classList.add('sleep');fx('💤',.62,.25);toast('Sleeping peacefully 💤')}
   if(s===1)addDecor('iodine',fr(200,300),null,'under');if(s===3)toast('Got it out! '+(ex.p.obj||''));
   if(s===5){addDecor('band big',fr(200,300));setTimeout(()=>{if(ex&&ex.svg){ex.svg.classList.remove('sleep');fx('😊',.6,.25)}},700)}}
@@ -1235,8 +1453,8 @@ function finishExam(){
   setTimeout(()=>{ex=null;done()},1300);return}
  const secs=(performance.now()-ex.t0)/1000,n=p.ails.length;
  let stars=3;if(ex.mistakes>=2||secs>40*n)stars=2;if(ex.mistakes>=5||secs>75*n)stars=1;
- const coins=Math.round((15+12*n+stars*5)*(1+.2*up('jar'))*(p.em?2:1));
- S.coins+=coins;S.cured++;S.album[p.sp.id]=(S.album[p.sp.id]||0)+1;
+ const coins=Math.round((15+12*n+stars*5)*(1+.2*up('jar')+.1*up('vet2'))*(p.em?2:1)*(S.clean<40?.8:1));
+ S.coins+=coins;S.cured++;S.album[p.sp.id]=(S.album[p.sp.id]||0)+1;S.journey[p.sp.id]=(S.journey[p.sp.id]||[]).concat(p.ails).slice(-12);dirty(7);addXP(20+8*n);animalSound(p.sp,true);
  let ward=false;if(S.ward.length<beds()){const dur=(25000+n*8000)*(1-.2*up('nurse'));S.ward.push({sp:p.sp.id,name:p.name,ready:Date.now()+dur,dur,coins:10+5*n});ward=true}
  save();queue=queue.filter(q=>q!==p);current=null;examOn=false;
  $('avw').className='avw happy';SFX.win();confetti();
@@ -1249,14 +1467,17 @@ function finishExam(){
 function daily(){const today=new Date().toDateString();if(S.day===today)return;const y=new Date(Date.now()-864e5).toDateString();
  S.streak=S.day===y?S.streak+1:1;S.day=today;const r=20+Math.min(S.streak,7)*10;S.coins+=r;save();refreshTop();
  modal(`<div style="font-size:64px">🎁</div><h2>Daily Treat!</h2><p>Day ${S.streak} streak — come back tomorrow for more.</p><div class="reward"><div>🪙 +${r}</div></div><button class="big" id="dOk">Collect</button>`);
- $('dOk').onclick=()=>{SFX.coin();closeModal()}}
+ $('dOk').onclick=()=>{SFX.coin();closeModal();checkBadges()}}
 function confetti(){const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
  const cols=['#ff6b8b','#ffbf3c','#4aa3ff','#2fbf71','#b06bff'],P=[];for(let i=0;i<120;i++)P.push({x:innerWidth/2,y:innerHeight*.45,vx:rnd(-7,7),vy:rnd(-13,-4),s:rnd(5,10),c:pick(cols),r:rnd(0,6),vr:rnd(-.3,.3)});
  let f=0;(function an(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)requestAnimationFrame(an);else x.clearRect(0,0,c.width,c.height)})()}
 $('playBtn').onclick=()=>{ac();SFX.siren();speak('Welcome to Paw Pals Hospital! Pick a rescue!');started=true;goHome('stories');setTimeout(daily,500)};
 if(P3.ok){const hp=P3.live($('hero'),SPECIES[0],{spin:.7});hp.cl.remove('m-sick');hp.cl.add('m-happy')}else $('hero').insertAdjacentHTML('afterbegin',tailSVG(SPECIES[0])+animalSVG(SPECIES[0]).replace('m-sick','m-happy'));
 $('heroAmb').innerHTML=ambSVG(S.amb.type,S.amb.color);$('floaty').innerHTML=Array.from({length:12},(_,i)=>`<span style="left:${(i*8.3+3)%100}%;animation-duration:${9+(i*7)%8}s;animation-delay:${-i*1.3}s">${['🐾','💖','⭐','🫧'][i%4]}</span>`).join('');
-applyTheme();refreshTop();requestAnimationFrame(tick);
+applyTheme();applyDayNight();refreshTop();requestAnimationFrame(tick);requestAnimationFrame(wxLoop);startMusic();
+(function(){const tips=['Warming up the ambulance…','Fluffing the pillows…','Filling the food bowls…','Polishing the stethoscope…'];let p=0;const f=$('lfill'),t=$('ltip');
+ const iv=setInterval(()=>{p+=12+Math.random()*14;f.style.width=Math.min(100,p)+'%';t.textContent=tips[Math.floor(p/30)%tips.length];if(p>=100){clearInterval(iv);setTimeout(()=>{$('loader').classList.add('done');setTimeout(()=>$('loader').remove(),600)},250)}},160)})();
+setInterval(applyDayNight,60000);
 window.__g={startExam,spById,get ex(){return ex},get drv(){return drv},get story(){return story},S:()=>S,STORIES,startStory,activeInst,AIL,closeModal,setTab,finishDrive:()=>{if(drv){drv.x=drv.D}}};
 }
 </script>
