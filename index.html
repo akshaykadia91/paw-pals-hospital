@@ -426,6 +426,64 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
 }
 @media (orientation:landscape) and (min-height:600px){ #exam .instr{font-size:19px!important}.tool.one{height:96px;font-size:52px} }
 
+
+/* ===== playroom, salon, nav tiles, trail, night contrast ===== */
+.nic{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 2px 0 #ffffff70,0 3px 0 #00000018;transition:transform .2s}
+.nic svg{width:28px;height:28px;display:block}
+.nav button{color:#4b5a70!important}.nav button.on{color:#c81e4a!important;background:#fff!important;box-shadow:0 3px 10px #1d3b6e1c}
+.nav button.on .nic{transform:scale(1.1) rotate(-4deg)}
+.selbox{font:inherit;border-radius:10px;padding:4px;max-width:150px}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gcard{border-radius:28px;padding:10px 8px 14px;color:#fff;text-align:center;box-shadow:0 7px 0 #0000001f,inset 0 3px 0 #ffffff66;transition:transform .12s;text-shadow:0 2px 3px #0005}
+.gcard:active{transform:translateY(5px)}
+.gcard b{display:block;font-size:19px;line-height:1.1}.gcard small{font-weight:700;font-size:13px}
+.gpet{height:130px}.gpet svg{height:100%;width:100%;filter:drop-shadow(0 5px 6px #0003)}
+#play{background:radial-gradient(circle at 20% 15%,#fff8 0,transparent 35%),radial-gradient(circle at 85% 80%,#fff6 0,transparent 35%),linear-gradient(160deg,#ffd9e8,#d6e8ff 55%,#d8f7dc)}
+.ptop{display:flex;align-items:center;gap:12px;padding:8px 14px}.ptop b{flex:1;font-size:22px;font-weight:800}.ptop .pill:empty{display:none}
+.pbody{flex:1;min-height:0;padding:2px 14px 12px;display:flex;flex-direction:column}
+.g-salon{gap:8px}.sal-l{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:4px}
+.sal-pet{position:relative;height:100%;aspect-ratio:400/440;max-width:58vw}.sal-pet svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arr{width:52px;height:64px;border-radius:20px;background:#fff;font-size:40px;line-height:1;font-weight:800;color:#c81e4a;box-shadow:0 5px 0 #0001;flex:none}
+.sal-r{display:flex;flex-direction:column;gap:8px;min-height:0}.sal-r .seg{margin:0}
+.sal-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow-y:auto;padding:4px}
+.witem{background:#fff;border-radius:18px;padding:6px 4px;box-shadow:0 4px 0 #0001;border:4px solid transparent}.witem.on{border-color:#ff4d74;background:#fff0f4}
+.witem svg{width:100%;height:46px;display:block}.witem small{font-weight:800;font-size:12px}
+.sal-r .big{font-size:18px;padding:11px 22px}.sal-r .ghost{background:#fff;margin:0;padding:11px 14px}
+.photo{display:block;margin:4px auto 12px;max-height:48vh;max-width:80%;border-radius:10px;box-shadow:0 8px 22px #0003;transform:rotate(-2deg)}
+.g-find{gap:10px;align-items:center}
+.ask{background:#24324a;color:#fff;font-weight:800;font-size:22px;border-radius:24px;padding:10px 24px;box-shadow:0 5px 0 #0002}
+.frow{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fcard{background:#fff;border-radius:28px;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 7px 0 #0001;border:6px solid #fff;padding:4px;overflow:hidden}
+.fcard svg{width:100%;flex:1;min-height:0}.fcard small{font-weight:800;font-size:17px;min-height:22px}
+.fcard.yes{border-color:#2fbf71;background:#e4f9ed;animation:hop .5s 2}.fcard.no{border-color:#ffb020;animation:shake .45s}
+.mgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}
+.mcard{position:relative;border-radius:22px;min-height:0;background:none;padding:0}
+.mb,.mf{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;box-shadow:0 5px 0 #0002;transition:transform .28s,opacity .28s;overflow:hidden}
+.mb{background:linear-gradient(150deg,#b69bff,#7a55f0)}.mb svg{width:44%;max-height:60%}.mf{background:#fff;transform:scaleX(0)}.mf svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
+.mcard.up .mb{transform:scaleX(0)}.mcard.up .mf{transform:none}.mcard.ok .mf{background:#dff7e9;box-shadow:0 0 0 5px #2fbf71}
+.carea{position:relative;flex:1;border-radius:28px;overflow:hidden;touch-action:none;background:linear-gradient(180deg,#8fd6ff,#e2f6ff 62%,#8fd46f 62%,#6fbf55)}
+.cpet{position:absolute;left:0;bottom:0;height:46%;aspect-ratio:1.03;pointer-events:none}.cpet svg{width:100%;height:100%}.cpet.yum svg{animation:yum .3s}@keyframes yum{50%{transform:scale(1.12,.92)}}
+.cfood{position:absolute;left:0;top:0;width:48px;height:48px;font-size:42px;line-height:48px;text-align:center;pointer-events:none;filter:drop-shadow(0 3px 2px #0003)}
+.trail{display:none}
+.trail i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#ffffffb0;opacity:.75}
+.trail i.done{background:#2fbf71;color:#fff;font-weight:900;opacity:1}.trail i.cur{background:#fff;opacity:1;box-shadow:0 0 0 4px #ff4d74;transform:scale(1.14)}
+body.night #home .glass,body.night #home .stat,body.night #home .pill,body.night #home .nav,body.night #home .desk,body.night #home .pcard,body.night #home .sitem,body.night #home .acard,body.night #home .empty,body.night #home .seg,body.night #home .bdg{background:rgba(240,244,255,.93)!important}
+body.night #home .empty{color:#4b5a70!important}body.night #home .brand small,body.night #home .sec small{color:#c3cdee}
+.bdg.off b{color:#5d6a7e!important}.bdg.off i{opacity:.5!important}
+@media (orientation:landscape){
+ #home .nav{gap:2px;justify-content:space-evenly}#home .nav button{padding:3px 0!important;font-size:12px}
+ .nic{width:min(40px,9.2vh);height:min(40px,9.2vh)}.nic svg{width:74%;height:74%}
+ .gcards{grid-template-columns:repeat(4,minmax(0,1fr))}.gpet{height:min(190px,38vh)}.gcard{padding-bottom:18px}
+ .g-salon{flex-direction:row}.sal-l{flex:1.05}.sal-r{flex:1;justify-content:center}.sal-items{flex:0 1 auto}.sal-pet{max-width:none}
+ .frow{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+ .mgrid{grid-template-columns:repeat(calc(var(--c) + 0),minmax(0,1fr))}.mgrid.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.mgrid.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #exam::before{content:"";grid-column:2;grid-row:1/7;z-index:1;background:rgba(255,255,255,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-left:2px solid #ffffff90}
+ #exam.th-ot::before,body.night #exam.loc::before{background:rgba(16,38,56,.42)}
+ #exam .etop{background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #exam .trail{grid-column:2;grid-row:5;z-index:3;display:flex;flex-wrap:wrap;gap:9px;align-content:center;justify-content:center;padding:4px 12px;min-height:0;overflow:hidden}
+}
+@media (orientation:landscape) and (max-height:430px){#exam .instr{flex-wrap:nowrap;align-items:center}#exam .instr .q{font-size:0;padding:6px 9px}#exam .instr .q::first-letter{font-size:20px}.trail i{width:32px;height:32px;font-size:16px}}
+
 /* title+map */
 .p3c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .face img,.bub img,.pc img{width:100%;height:100%;object-fit:cover;display:block}
@@ -548,6 +606,10 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
     <div class="sec">Badges <small id="badgeCount"></small></div>
     <div class="badges" id="badges"></div>
   </div>
+  <div class="content" id="tab-play" style="display:none">
+    <div class="sec">Playroom <small>Win coins</small></div>
+    <div class="gcards" id="playGrid"></div>
+  </div>
   <div class="content" id="tab-garage" style="display:none">
     <div class="sec">Ambulance Garage <small>All free</small></div>
     <div class="gprev" id="gPrev"></div>
@@ -565,11 +627,12 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
     <div class="themes" id="themeList"></div>
   </div>
   <div class="nav">
-    <button class="on" data-tab="stories"><span>🚑</span>Rescue</button>
-    <button data-tab="lobby"><span>🏥</span>Hospital</button>
-    <button data-tab="garage"><span>🚘</span>Garage</button>
-    <button data-tab="album"><span>📒</span>Album</button>
-    <button data-tab="shop"><span>🛒</span>Shop</button>
+    <button class="on" data-tab="stories"><span class="nic" style="background:linear-gradient(160deg,#ff8fa3,#ff4d6d)"><svg viewBox="0 0 40 40"><rect x="3" y="12" width="24" height="17" rx="4" fill="#fff"/><path d="M27 16h6l5 7v6H27z" fill="#fff"/><path d="M29.500 18.500h3l3 4.500h-6z" fill="#ff5d7a"/><path d="M13 16h4v3h3v4h-3v3h-4v-3h-3v-4h3z" fill="#ff5d7a"/><circle cx="11" cy="30" r="4" fill="#5b2035"/><circle cx="31" cy="30" r="4" fill="#5b2035"/></svg></span>Rescue</button>
+    <button data-tab="lobby"><span class="nic" style="background:linear-gradient(160deg,#7cc4ff,#2f8df5)"><svg viewBox="0 0 40 40"><path d="M6 34V14l14-9 14 9v20z" fill="#fff"/><path d="M18 13h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#2f8df5"/><rect x="16" y="27" width="8" height="7" rx="1.500" fill="#2f8df5"/></svg></span>Hospital</button>
+    <button data-tab="play"><span class="nic" style="background:linear-gradient(160deg,#c9a8ff,#8a5cf5)"><svg viewBox="0 0 40 40"><path d="M6 34h28V20H6z" fill="#fff"/><path d="M6 20l14-13 14 13z" fill="#fff"/><path d="M20 31c-7-5-6-10-2.500-10 1.600 0 2.500 1.600 2.500 1.600S20.900 21 22.500 21c3.500 0 4.500 5-2.500 10z" fill="#9a6bff"/></svg></span>Play</button>
+    <button data-tab="garage"><span class="nic" style="background:linear-gradient(160deg,#ffc56b,#ff8a1f)"><svg viewBox="0 0 40 40"><path d="M5 34V15l15-9 15 9v19z" fill="#fff"/><path d="M10 34V20h20v14z" fill="#ff9a2e"/><path d="M12 24h16M12 28h16" stroke="#fff" stroke-width="2.500"/></svg></span>Garage</button>
+    <button data-tab="album"><span class="nic" style="background:linear-gradient(160deg,#7ee0b3,#1fa871)"><svg viewBox="0 0 40 40"><rect x="7" y="5" width="27" height="30" rx="4" fill="#fff"/><path d="M12 5v30" stroke="#22b07a" stroke-width="3"/><g fill="#22b07a"><ellipse cx="23" cy="23" rx="5" ry="4"/><circle cx="17.500" cy="18" r="2.200"/><circle cx="21.500" cy="15" r="2.200"/><circle cx="25.500" cy="15.300" r="2.200"/><circle cx="28.800" cy="18.500" r="2.200"/></g></svg></span>Album</button>
+    <button data-tab="shop"><span class="nic" style="background:linear-gradient(160deg,#ffe07a,#f0a800)"><svg viewBox="0 0 40 40"><path d="M7 14h26l-2 21H9z" fill="#fff"/><path d="M14 17v-5a6 6 0 0112 0v5" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 30c-6-4-5-8-2-8 1.300 0 2 1.300 2 1.300s.7-1.300 2-1.300c3 0 4 4-2 8z" fill="#f0a800"/></svg></span>Shop</button>
   </div>
 </section>
 
@@ -581,6 +644,11 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
   </div>
   <div class="arrive" id="arrive"></div>
   <div class="dbtns"><button id="dSiren">📢<small>Siren</small></button><button id="dBoost">⚡<small>Turbo</small></button></div>
+</section>
+
+<section id="play" class="screen">
+  <div class="ptop"><button class="icon-btn" id="pBack" aria-label="Back">←</button><b id="pTitle"></b><span class="pill" id="pInfo"></span></div>
+  <div class="pbody" id="pBody"></div>
 </section>
 
 <section id="exam" class="screen">
@@ -606,6 +674,7 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
       <div class="cursor" id="cursor"></div><div class="guide" id="guide">👆</div>
     </div>
   </div>
+  <div class="trail" id="trail"></div>
   <div class="tray" id="tray"></div>
 </section>
 
@@ -857,7 +926,7 @@ const AIL={
  trapped:{c:'rescue',n:'Trapped in a cage',i:'⛓️',steps:['wrench'],tx:['Unscrew every bolt (tap each bolt)']},
  board:{c:'rescue',n:'Stretcher',i:'🛏️',last:1,steps:['stretcher'],tx:['Lift onto the stretcher (tap the animal)']},
  // operation
- surgery:{c:'ot',n:'Operation',i:'🔪',steps:['mask','spray','scalpel','tweezers','stitch','bandage'],tx:['Put to sleep (hold the mask on the nose)','Clean the skin (rub inside the circle)','Make a careful cut (slide along the red dots)','Take out the {obj} (drag it out)','Stitch it up (tap each blue dot)','Cover with a bandage (tap)']},
+ surgery:{c:'ot',n:'Operation',i:'🔪',steps:['mask','spray','scalpel','tweezers','stitch','bandage'],tx:['Put to sleep (hold the mask on the nose)','Clean the skin (rub inside the circle)','Make a careful cut (slide along the red dots)','Take out the {obj} (drag it out)','Stitch it up (tap each yellow dot)','Cover with a bandage (tap)']},
  // feed
  meal:{c:'feed',n:'Healthy meal',i:'🍖',steps:['food','water'],tx:['Feed the favourite food (tap the mouth 3×)','Give a drink (tap the mouth 2×)']},
  // clean
@@ -918,6 +987,8 @@ const BADGES=[
  {id:'tidy',e:'🧹',n:'Spotless Hospital',d:'Clean the hospital',t:()=>S.cleaned>=1},
  {id:'streak3',e:'📅',n:'Loyal Doctor',d:'Play 3 days in a row',t:()=>S.streak>=3},
  {id:'night',e:'🌙',n:'Night Shift',d:'Play a rescue at night',t:()=>S.nightPlay>=1},
+ {id:'fashion',e:'🎀',n:'Pet Stylist',d:'Dress up an animal',t:()=>S.dressed>=1},
+ {id:'games5',e:'🎈',n:'Playtime Star',d:'Win 5 playroom games',t:()=>S.games>=5},
  {id:'lvl5',e:'🏥',n:'Big Hospital',d:'Reach hospital level 5',t:()=>hLevel()>=5}];
 const UPG=[{id:'cleaner',e:'🧑‍🔧',n:'Hire a Cleaner',d:'Hospital gets dirty half as fast',cost:[120,300]},{id:'vet2',e:'🧑‍⚕️',n:'Assistant Vet',d:'+10% coins and extra XP per patient',cost:[150,400]},{id:'chairs',e:'🛋️',n:'Comfy Chairs',d:'Patients wait 25% longer',cost:[80,180,360]},{id:'bench',e:'🪑',n:'Extra Bench',d:'One more patient can wait',cost:[150,420]},
  {id:'beds',e:'🛏️',n:'Ward Beds',d:'One more recovery bed',cost:[140,380]},{id:'tools',e:'✨',n:'Golden Tools',d:'Scrub, scan & hold 30% faster',cost:[100,260,520]},
@@ -925,9 +996,9 @@ const UPG=[{id:'cleaner',e:'🧑‍🔧',n:'Hire a Cleaner',d:'Hospital gets dir
 const THEMES=[{id:'mint',n:'Mint',a:'#d8f3ec',b:'#bfe9df',cost:0},{id:'sky',n:'Sky',a:'#dcefff',b:'#c3e2fb',cost:100},{id:'peach',n:'Peach',a:'#ffe7dc',b:'#ffd3c2',cost:150},
  {id:'lav',n:'Lavender',a:'#ece4ff',b:'#dacdfb',cost:200},{id:'lemon',n:'Lemon',a:'#fff6cf',b:'#ffeaa1',cost:250},{id:'night',n:'Starry',a:'#2b3355',b:'#1c2240',cost:400}];
 
-const DEF={hxp:0,badges:{},diff:'normal',clean:100,cleaned:0,ops:0,cleanDrives:0,music:false,vol:.8,dayMode:'auto',weather:'auto',journey:{},nightPlay:0,voice:true,coins:30,cured:0,rescued:0,album:{},upg:{},theme:'mint',themes:['mint'],sound:true,relax:false,ward:[],day:'',streak:0,stories:{},amb:{type:'van',color:'red'}};
+const DEF={wear:{},games:0,dressed:0,lang:'en',hxp:0,badges:{},diff:'normal',clean:100,cleaned:0,ops:0,cleanDrives:0,music:false,vol:.8,dayMode:'auto',weather:'auto',journey:{},nightPlay:0,voice:true,coins:30,cured:0,rescued:0,album:{},upg:{},theme:'mint',themes:['mint'],sound:true,relax:false,ward:[],day:'',streak:0,stories:{},amb:{type:'van',color:'red'}};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem('pawpals3')||'{}'))}catch(e){S=Object.assign({},DEF)}
-['ward'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['badges','journey','album','upg','stories'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});if(!S.amb||!AMB_TYPES[S.amb.type])S.amb={type:'van',color:'red'};if(!S.stories)S.stories={};
+['ward'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});['wear','badges','journey','album','upg','stories'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});if(!S.amb||!AMB_TYPES[S.amb.type])S.amb={type:'van',color:'red'};if(!S.stories)S.stories={};
 function save(){try{localStorage.setItem('pawpals3',JSON.stringify(S))}catch(e){}}
 const up=id=>S.upg[id]||0;
 const spById=id=>SPECIES.find(s=>s.id===id);
@@ -951,8 +1022,8 @@ const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function toast(t,ms=1600){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),ms)}
-function speak(t){if(S.voice===false||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g,'').replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,'').trim());u.rate=.92;u.pitch=1.3;u.lang='en-IN';speechSynthesis.speak(u)}catch(e){}}
-function cheer(w){const d=document.createElement('div');d.className='cheer';d.textContent=w||pick(['Super!','Great job!','Wow!','Yay!','Awesome!','Well done!','You did it!']);document.body.appendChild(d);setTimeout(()=>d.remove(),1150);return d.textContent}
+function speak(t,l){if(S.voice===false||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g,'').replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,'').trim());u.rate=.92;u.pitch=1.3;u.lang=(l||'en')+'-IN';speechSynthesis.speak(u)}catch(e){}}
+function cheer(w){const d=document.createElement('div');d.className='cheer';d.textContent=w||pick(CHEERS[lang()]);document.body.appendChild(d);setTimeout(()=>d.remove(),1150);return d.textContent}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function applyTheme(){const t=THEMES.find(x=>x.id===S.theme)||THEMES[0];document.documentElement.style.setProperty('--wall',t.a);document.documentElement.style.setProperty('--wall2',t.b);document.body.classList.toggle('dark',t.id==='night')}
 const starTotal=()=>Object.values(S.stories).reduce((a,b)=>a+b,0);
@@ -995,9 +1066,10 @@ function wxLoop(){const c=$('wx');if(WX.kind!=='none'){const w=innerWidth,h=inne
   WX.parts.forEach(p=>{p.y+=p.v;if(WX.kind==='snow'){p.d+=.02;p.x+=Math.sin(p.d)*.6}else p.x-=1.5;if(p.y>h){p.y=-20;p.x=Math.random()*w}
    if(WX.kind==='rain'){x.strokeStyle='rgba(200,225,255,.55)';x.lineWidth=1.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-3,p.y+p.s);x.stroke()}else{x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}})}
  requestAnimationFrame(wxLoop)}
-function portrait(sp,mood='m-sick'){const u=P3.ok&&P3.snap(sp,mood,true);if(u)return `<img src="${u}" alt="">`;return animalSVG(sp,{crop:true,small:true}).replace('class="av m-sick"',`class="av ${mood}"`)}
+function portrait(sp,mood='m-sick'){const u=P3.ok&&P3.snap(sp,mood,true);if(u)return `<img src="${u}" alt="">`;const v=animalSVG(sp,{crop:true,small:true}).replace('class="av m-sick"',`class="av ${mood}"`);return mood==='m-happy'?dress(sp,v):v}
 function petURL(sp,mood,crop){return P3.ok&&P3.snap(sp,mood,crop)}
-function svgImg(s){const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return i}
+const AVCSS='<style>.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.12)}.m-sick .lid{transform:scaleY(.46)}.eyeHappy,.eyeSleep,.brow,.flush,.ms,.mh,.mb{display:none}.m-sick .brow,.m-sick .ms,.m-happy .eyeHappy,.m-happy .mh{display:inline}.m-sick .mo,.m-happy .mo,.m-happy .eyeOpen{display:none}</style>';
+function svgImg(s){if(s.includes('class="av '))s=s.replace('<defs>',AVCSS+'<defs>');const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return i}
 
 // ================= AMBULANCE ART =================
 function ambSVG(type,color){const C=AMB_COL[color]||AMB_COL.red,b=C.b,s=C.s,dk=shade(b,-.28),lt=shade(b,.25),gl='#bfe6ff';
@@ -1090,9 +1162,9 @@ function roomHTML(theme){
 let tab='stories';
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{SFX.tap();setTab(b.dataset.tab)});
 function setTab(t){tab=t;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
- ['stories','lobby','garage','album','shop'].forEach(k=>$('tab-'+k).style.display=k===t?'':'none');
+ ['stories','lobby','play','garage','album','shop'].forEach(k=>$('tab-'+k).style.display=k===t?'':'none');
  if(t==='stories'){renderDiff();renderStories()}if(t==='lobby'){renderDash();renderQueue();renderWard();renderBadges();$('deskMsg').innerHTML=pick(DESK)}
- if(t==='garage')renderGarage();if(t==='album')renderAlbum();if(t==='shop')renderShop();refreshTop()}
+ if(t==='play')renderPlay();if(t==='garage')renderGarage();if(t==='album')renderAlbum();if(t==='shop')renderShop();refreshTop()}
 function goHome(t){show('home');setWeather('none');setTab(t||tab)}
 function renderStoriesWide(){const L=$('storyList');let done=0;const n=STORIES.length,gap=180,left=110,Wd=left+n*gap,Hh=Math.max(220,L.clientHeight||260);
  const pts=STORIES.map((st,i)=>({x:left+i*gap,y:50+22*Math.sin(i*1.2)}));
@@ -1131,6 +1203,177 @@ function roomGo(r){
  if(r==='ot')return startExam(p,{theme:'ot',ails:['surgery'],title:'Operation Theatre',onDone:()=>{addXP(25);S.coins+=30;save();goHome('lobby');notify('🔪','Operation success!','+30 coins')}});
  if(r==='feed')return startExam(p,{theme:'feed',ails:['meal'],title:'Feeding Area',onDone:()=>{addXP(10);S.coins+=10;save();goHome('lobby');notify('🍽️','Yummy!',p.name+' loved the meal · +10 coins')}})}
 function renderBadges(){let n=0;$('badges').innerHTML=BADGES.map(b=>{const on=!!S.badges[b.id];if(on)n++;return `<div class="bdg ${on?'on':'off'}"><i>${b.e}</i><b>${b.n}</b><small>${b.d}</small></div>`}).join('');$('badgeCount').textContent=n+' / '+BADGES.length}
+// ================= DRESS-UP ACCESSORIES (drawn in the 400x440 animal space) =================
+const WEAR={
+ hat:{n:'Hats',items:{party:'Party',crown:'Crown',santa:'Santa',doctor:'Doctor',flower:'Flowers',cap:'Cap'}},
+ eyes:{n:'Glasses',items:{round:'Round',star:'Star',heart:'Heart',cool:'Cool'}},
+ neck:{n:'Neck',items:{bow:'Bow tie',scarf:'Scarf',medal:'Medal',bandana:'Bandana',pearls:'Pearls'}}};
+function wearPiece(k,G){
+ const top=G.HY-G.hry,X=200,E=G.ey,r=G.er+9,N=G.HY+G.hry+4,L=G.exL,R=G.exR;
+ const starP=(cx,cy,o,i)=>Array.from({length:10},(_,n)=>{const a=-Math.PI/2+n*Math.PI/5,q=n%2?i:o;return (cx+Math.cos(a)*q).toFixed(1)+','+(cy+Math.sin(a)*q).toFixed(1)}).join(' ');
+ const heartP=(cx,cy,s)=>`M${cx} ${cy+s} C${cx-s*1.9} ${cy-s*.2} ${cx-s*.9} ${cy-s*1.5} ${cx} ${cy-s*.5} C${cx+s*.9} ${cy-s*1.5} ${cx+s*1.9} ${cy-s*.2} ${cx} ${cy+s}Z`;
+ const bridge=(c,w)=>`<path d="M${L+r-2} ${E} Q200 ${E-9} ${R-r+2} ${E}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+ const shine=x=>`<path d="M${x-r*.5} ${E-r*.1} L${x-r*.05} ${E-r*.55}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+ switch(k){
+ case 'party':return `<path d="M${X-36} ${top+16} L${X} ${top-52} L${X+36} ${top+16} Q${X} ${top+28} ${X-36} ${top+16}Z" fill="#7c5cff" stroke="#4a33b8" stroke-width="3" stroke-linejoin="round"/><path d="M${X-25} ${top-4} L${X+17} ${top-20} M${X-33} ${top+13} L${X+27} ${top-2}" stroke="#ffd84a" stroke-width="7"/><circle cx="${X}" cy="${top-50}" r="10" fill="#ff5d8f"/>`;
+ case 'crown':return `<path d="M${X-44} ${top+18} L${X-50} ${top-26} L${X-24} ${top-6} L${X} ${top-38} L${X+24} ${top-6} L${X+50} ${top-26} L${X+44} ${top+18} Q${X} ${top+28} ${X-44} ${top+18}Z" fill="#ffc933" stroke="#b97800" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${X}" cy="${top+4}" r="7" fill="#ff3d6e"/><circle cx="${X-25}" cy="${top+6}" r="5" fill="#3aa0ff"/><circle cx="${X+25}" cy="${top+6}" r="5" fill="#3aa0ff"/>`;
+ case 'santa':return `<path d="M${X-50} ${top+10} C${X-40} ${top-44} ${X+22} ${top-58} ${X+62} ${top-14} C${X+44} ${top-22} ${X+40} ${top-10} ${X+50} ${top+10}Z" fill="#e02b3c" stroke="#a3142a" stroke-width="3"/><rect x="${X-58}" y="${top+2}" width="116" height="22" rx="11" fill="#fff" stroke="#d5dde6" stroke-width="2"/><circle cx="${X+64}" cy="${top-8}" r="13" fill="#fff" stroke="#d5dde6" stroke-width="2"/>`;
+ case 'doctor':return `<path d="M${X-46} ${top+18} L${X-52} ${top-22} Q${X} ${top-46} ${X+52} ${top-22} L${X+46} ${top+18} Q${X} ${top+28} ${X-46} ${top+18}Z" fill="#fff" stroke="#b9c9d9" stroke-width="3"/><path d="M${X-6} ${top-24} h12 v10 h10 v12 h-10 v10 h-12 v-10 h-10 v-12 h10Z" fill="#e63946"/>`;
+ case 'flower':return [[-48,20,'#ff8fb3'],[-25,5,'#ffd84a'],[0,0,'#ff5d8f'],[25,5,'#b48cff'],[48,20,'#ff8fb3']].map(([dx,dy,c])=>`<g transform="translate(${X+dx} ${top+dy})">${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*8).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*8).toFixed(1)}" r="7.5" fill="${c}"/>`).join('')}<circle r="5.5" fill="#fff6c4"/></g>`).join('');
+ case 'cap':return `<path d="M${X-52} ${top+16} C${X-52} ${top-40} ${X+52} ${top-40} ${X+52} ${top+16}Z" fill="#2f7cf0" stroke="#1b54ad" stroke-width="3"/><path d="M${X-54} ${top+14} Q${X} ${top-4} ${X+54} ${top+14} Q${X+48} ${top+34} ${X} ${top+30} Q${X-48} ${top+34} ${X-54} ${top+14}Z" fill="#ffd84a" stroke="#c99400" stroke-width="3"/><circle cx="${X}" cy="${top-26}" r="6" fill="#ffd84a"/>`;
+ case 'round':return bridge('#3a2a5e',6)+[L,R].map(x=>`<circle cx="${x}" cy="${E}" r="${r}" fill="#bfe6ff" fill-opacity=".22" stroke="#3a2a5e" stroke-width="6"/>${shine(x)}`).join('');
+ case 'star':return bridge('#e08a00',6)+[L,R].map(x=>`<polygon points="${starP(x,E,r*1.65,r*.95)}" fill="#ffe680" fill-opacity=".35" stroke="#ffb300" stroke-width="6" stroke-linejoin="round"/>`).join('');
+ case 'heart':return bridge('#e0245e',6)+[L,R].map(x=>`<path d="${heartP(x,E+2,r*1.12)}" fill="#ff7aa5" fill-opacity=".4" stroke="#e0245e" stroke-width="6" stroke-linejoin="round"/>`).join('');
+ case 'cool':return bridge('#15151c',7)+[L,R].map(x=>`<rect x="${x-r-3}" y="${E-r*.85}" width="${2*r+6}" height="${r*1.7}" rx="${r*.55}" fill="#15151c"/>${shine(x)}`).join('');
+ case 'bow':return `<path d="M${X} ${N} L${X-42} ${N-20} Q${X-50} ${N} ${X-42} ${N+20}Z M${X} ${N} L${X+42} ${N-20} Q${X+50} ${N} ${X+42} ${N+20}Z" fill="#ff3d6e" stroke="#b3123f" stroke-width="3" stroke-linejoin="round"/><rect x="${X-11}" y="${N-11}" width="22" height="22" rx="8" fill="#ff7aa0" stroke="#b3123f" stroke-width="3"/>`;
+ case 'scarf':return `<path d="M${X+18} ${N+4} L${X+44} ${N+70} L${X+14} ${N+74} L${X+2} ${N+8}Z" fill="#1fa67a" stroke="#0f6b4d" stroke-width="3"/><path d="M${X-62} ${N-14} Q${X} ${N+22} ${X+62} ${N-14} L${X+58} ${N+10} Q${X} ${N+42} ${X-58} ${N+10}Z" fill="#2fc893" stroke="#0f6b4d" stroke-width="3" stroke-linejoin="round"/><path d="M${X-34} ${N} l-2 21 M${X-10} ${N+7} v21 M${X+34} ${N} l2 20 M${X+16} ${N+46} l24 -4" stroke="#fff" stroke-width="6"/>`;
+ case 'medal':return `<path d="M${X-46} ${N-12} L${X-4} ${N+36} M${X+46} ${N-12} L${X+4} ${N+36}" stroke="#2f7cf0" stroke-width="12"/><circle cx="${X}" cy="${N+48}" r="23" fill="#ffc933" stroke="#b97800" stroke-width="4"/><polygon points="${starP(X,N+48,14,6)}" fill="#fff"/>`;
+ case 'bandana':return `<path d="M${X-62} ${N-14} Q${X} ${N+16} ${X+62} ${N-14} L${X} ${N+62}Z" fill="#ff8a1f" stroke="#b35600" stroke-width="3" stroke-linejoin="round"/>${[[-28,6],[28,6],[0,14],[-12,32],[12,32],[0,48]].map(([a,b])=>`<circle cx="${X+a}" cy="${N+b}" r="4.5" fill="#fff"/>`).join('')}`;
+ case 'pearls':return Array.from({length:11},(_,i)=>{const t=(i-5)/5;return `<circle cx="${(X+t*56).toFixed(1)}" cy="${(N-8+(1-t*t)*26).toFixed(1)}" r="7.5" fill="#fff" stroke="#c3b3dd" stroke-width="2.5"/>`}).join('')}
+ return ''}
+function dress(sp,svg,w){w=w||(S.wear&&S.wear[sp.id]);if(!w)return svg;const G=geo(sp);const i=svg.lastIndexOf('</svg>');
+ return svg.slice(0,i)+['neck','eyes','hat'].map(k=>w[k]?wearPiece(w[k],G):'').join('')+svg.slice(i)}
+// ================= LANGUAGES FOR SPOKEN / WRITTEN STEPS =================
+const LANGS={en:'English',hi:'हिन्दी',gu:'ગુજરાતી'};
+const TR={
+'Scrub off all the mud':['सारी मिट्टी रगड़कर साफ़ करो','બધો કાદવ ઘસીને સાફ કરો'],
+'Rinse away the soap bubbles':['साबुन के झाग पानी से धो दो','સાબુનું ફીણ પાણીથી ધોઈ નાખો'],
+'Disinfect the cut (tap 3×)':['घाव पर दवा छिड़को (3 बार दबाओ)','ઘા પર દવા છાંટો (3 વાર દબાવો)'],
+'Cover the cut':['घाव पर पट्टी लगाओ','ઘા પર પટ્ટી લગાવો'],
+'Pull out the thorns (drag them away)':['काँटे खींचकर निकालो','કાંટા ખેંચીને કાઢો'],
+'Soothe the sore spots':['दर्द वाली जगह पर क्रीम लगाओ','દુખતી જગ્યા પર ક્રીમ લગાવો'],
+'Check temperature (hold on the mouth)':['बुखार नापो (मुँह पर दबाकर रखो)','તાવ માપો (મોં પર દબાવી રાખો)'],
+'Give medicine at the mouth':['मुँह में दवा दो','મોંમાં દવા આપો'],
+'Brush the dirty teeth clean':['गंदे दाँत ब्रश से साफ़ करो','ગંદા દાંત બ્રશથી સાફ કરો'],
+'Catch every hopping flea':['उछलते हुए सारे पिस्सू पकड़ो','કૂદતા બધા ચાંચડ પકડો'],
+'Clean the dirty ear':['गंदा कान साफ़ करो','ગંદો કાન સાફ કરો'],
+'Put in ear drops (tap 2×)':['कान में दवा की बूँदें डालो (2 बार दबाओ)','કાનમાં દવાનાં ટીપાં નાખો (2 વાર દબાવો)'],
+'Trim every long claw':['सारे लंबे नाखून काटो','બધા લાંબા નખ કાપો'],
+'Feed the patient (tap the mouth)':['खाना खिलाओ (मुँह पर दबाओ)','ખાવાનું ખવડાવો (મોં પર દબાવો)'],
+'Give cuddles (rub the head)':['प्यार से सिर सहलाओ','પ્રેમથી માથે હાથ ફેરવો'],
+'Wipe the sore eye clean':['दुखती आँख साफ़ करो','દુખતી આંખ સાફ કરો'],
+'Put in eye drops (tap 2×)':['आँख में दवा की बूँदें डालो (2 बार दबाओ)','આંખમાં દવાનાં ટીપાં નાખો (2 વાર દબાવો)'],
+'Scan the legs to find the break':['एक्स-रे से टूटी हड्डी ढूँढो','એક્સ-રેથી તૂટેલું હાડકું શોધો'],
+'Put a cast on the broken leg':['टूटे पैर पर प्लास्टर लगाओ','તૂટેલા પગ પર પ્લાસ્ટર લગાવો'],
+'Listen to the heart (hold on chest)':['दिल की धड़कन सुनो (छाती पर दबाकर रखो)','હૃદયના ધબકારા સાંભળો (છાતી પર દબાવી રાખો)'],
+'Give the vaccine (hold on shoulder)':['टीका लगाओ (कंधे पर दबाकर रखो)','રસી આપો (ખભા પર દબાવી રાખો)'],
+'Dig away the mud (rub each mud pile)':['फावड़े से कीचड़ हटाओ','પાવડાથી કાદવ હટાવો'],
+'Pull out with the rope (tap 3×)':['रस्सी से बाहर खींचो (3 बार दबाओ)','દોરડાથી બહાર ખેંચો (3 વાર દબાવો)'],
+'Throw the life ring (tap the animal)':['तैरने वाला छल्ला फेंको','તરવાની રિંગ ફેંકો'],
+'Pull to safety (hold the rope on the chest)':['रस्सी से किनारे खींचो (दबाकर रखो)','દોરડાથી કિનારે ખેંચો (દબાવી રાખો)'],
+'Cut every knot of the net':['जाल की हर गाँठ काटो','જાળની દરેક ગાંઠ કાપો'],
+'Saw through the branch (rub along the marks)':['आरी से डाली काटो','કરવતથી ડાળી કાપો'],
+'Dig away the snow':['फावड़े से बर्फ़ हटाओ','પાવડાથી બરફ હટાવો'],
+'Wrap in a warm blanket (tap)':['गरम कंबल ओढ़ाओ','ગરમ ધાબળો ઓઢાડો'],
+'Unscrew every bolt (tap each bolt)':['सारे बोल्ट खोलो','બધા બોલ્ટ ખોલો'],
+'Lift onto the stretcher (tap the animal)':['स्ट्रेचर पर लिटाओ','સ્ટ્રેચર પર સુવડાવો'],
+'Put to sleep (hold the mask on the nose)':['मास्क लगाकर सुलाओ (नाक पर दबाकर रखो)','માસ્ક પહેરાવીને સુવડાવો (નાક પર દબાવી રાખો)'],
+'Clean the skin (rub inside the circle)':['त्वचा साफ़ करो (गोले के अंदर रगड़ो)','ચામડી સાફ કરો (ગોળની અંદર ઘસો)'],
+'Make a careful cut (slide along the red dots)':['लाल बिंदुओं पर धीरे से उँगली चलाओ','લાલ ટપકાં પર ધીમેથી આંગળી ફેરવો'],
+'Take out the {obj} (drag it out)':['अंदर फँसी चीज़ खींचकर निकालो','અંદર ફસાયેલી વસ્તુ ખેંચીને કાઢો'],
+'Stitch it up (tap each yellow dot)':['टाँके लगाओ (हर पीले बिंदु को दबाओ)','ટાંકા લો (દરેક પીળા ટપકાને દબાવો)'],
+'Cover with a bandage (tap)':['पट्टी लगाओ','પટ્ટી લગાવો'],
+'Feed the favourite food (tap the mouth 3×)':['मनपसंद खाना खिलाओ (3 बार दबाओ)','મનપસંદ ખાવાનું ખવડાવો (3 વાર દબાવો)'],
+'Give a drink (tap the mouth 2×)':['दूध पिलाओ (2 बार दबाओ)','દૂધ પીવડાવો (2 વાર દબાવો)'],
+'Pick up all the litter (tap each piece)':['सारा कचरा उठाओ','બધો કચરો ઉઠાવો'],
+'Mop up the dirty puddles':['गंदा पानी पोंछो','ગંદું પાણી લૂછો'],
+'Plant a new tree (tap the glowing spot)':['नया पेड़ लगाओ','નવું ઝાડ વાવો'],
+'Water the tree (tap it 2×)':['पेड़ को पानी दो (2 बार दबाओ)','ઝાડને પાણી આપો (2 વાર દબાવો)'],
+'All done! 🎉':['हो गया! 🎉','થઈ ગયું! 🎉']};
+const CHEERS={en:['Super!','Great job!','Wow!','Yay!','Awesome!','Well done!','You did it!'],hi:['शाबाश!','बहुत बढ़िया!','वाह!','कमाल!'],gu:['શાબાશ!','ખૂબ સરસ!','વાહ!','કમાલ!']};
+const SPN={dog:['पपी','ગલૂડિયું'],cat:['बिल्ली','બિલાડી'],rabbit:['खरगोश','સસલું'],dalmatian:['धब्बेदार कुत्ता','ટપકાંવાળો કૂતરો'],hamster:['हैम्स्टर','હેમ્સ્ટર'],pig:['सूअर','ડુક્કર'],fox:['लोमड़ी','શિયાળ'],panda:['पांडा','પાંડા'],koala:['कोआला','કોઆલા'],bear:['भालू','રીંછ'],tiger:['बाघ','વાઘ'],husky:['हस्की कुत्ता','હસ્કી કૂતરો'],blackcat:['काली बिल्ली','કાળી બિલાડી'],raccoon:['रैकून','રેકૂન'],lion:['शेर','સિંહ'],parrot:['तोता','પોપટ'],turtle:['कछुआ','કાચબો'],calf:['बछड़ा','વાછરડું']};
+const lang=()=>LANGS[S.lang]?S.lang:'en';
+const trObj=(en,obj)=>{const t=TR[en];return {en:en.replace('{obj}',obj||'object'),hi:t?t[0]:en,gu:t?t[1]:en}};
+function hasVoice(l){try{const v=speechSynthesis.getVoices();return v.length?v.some(x=>x.lang.toLowerCase().startsWith(l)):null}catch(e){return null}}
+// speak in the chosen language; if the phone has no such voice, use the nearest one it has
+function sayL(o){let l=lang();if(l==='gu'&&hasVoice('gu')===false)l='hi';if(l==='hi'&&hasVoice('hi')===false)l='en';speak(o[l],l)}
+const spName=sp=>{const l=lang(),t=SPN[sp.id];return l==='en'||!t?sp.n:t[l==='hi'?0:1]};
+
+// ================= PLAYROOM =================
+let playOn=false,gameStop=null;
+const GAMES=[
+ {id:'salon',n:'Dress-up Salon',d:'Hats, glasses & photos',bg:'linear-gradient(150deg,#ffb3cf,#ff6b9d)',sp:'cat',w:{hat:'crown',eyes:'heart',neck:'bow'}},
+ {id:'find',n:'Find the Animal',d:'Listen, then tap it',bg:'linear-gradient(150deg,#a8dcff,#4aa3ff)',sp:'panda',w:{eyes:'round'}},
+ {id:'match',n:'Memory Match',d:'Find the pairs',bg:'linear-gradient(150deg,#d3c2ff,#8b6bff)',sp:'fox',w:{hat:'party'}},
+ {id:'catch',n:'Yummy Catch',d:'Catch the healthy food',bg:'linear-gradient(150deg,#c3f0b0,#43b96a)',sp:'rabbit',w:{neck:'bandana'}}];
+const happySVG=(sp,w)=>dress(sp,animalSVG(sp,{crop:true,small:true}).replace('class="av m-sick"','class="av m-happy"'),w||undefined);
+function renderPlay(){$('playGrid').innerHTML=GAMES.map(g=>`<button class="gcard" data-g="${g.id}" style="background:${g.bg}"><div class="gpet mini">${happySVG(spById(g.sp),g.w)}</div><b>${g.n}</b><small>${g.d}</small></button>`).join('');
+ $('playGrid').querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{SFX.pop();openGame(b.dataset.g)})}
+function openGame(id){if(gameStop){gameStop();gameStop=null}const g=GAMES.find(x=>x.id===id);
+ if(!playOn){playOn=true;try{history.pushState({s:'play'},'')}catch(e){}}
+ $('pTitle').textContent=g.n;$('pInfo').textContent='';$('pBody').className='pbody g-'+id;$('pBody').innerHTML='';show('play');
+ ({salon:gSalon,find:gFind,match:gMatch,catch:gCatch})[id]()}
+function closePlay(){if(gameStop){gameStop();gameStop=null}playOn=false;closeModal();goHome('play')}
+$('pBack').onclick=()=>{SFX.tap();if(history.state&&history.state.s==='play')history.back();else closePlay()};
+function gameWin(id,coins,txt){if(gameStop){gameStop();gameStop=null}S.coins+=coins;S.games=(S.games||0)+1;save();addXP(10);refreshTop();SFX.win();confetti();
+ const c=CHEERS[lang()][0];speak(c,lang());
+ modal(`<h2>${c}</h2><p>${txt}</p><div class="reward"><div>🪙 +${coins}</div></div><div class="btnrow"><button class="ghost" id="gDone">Playroom</button><button class="big" id="gAgain">Play again</button></div>`);
+ $('gDone').onclick=()=>{SFX.tap();closeModal();$('pBack').onclick()};$('gAgain').onclick=()=>{SFX.tap();closeModal();openGame(id)}}
+
+// ---- Dress-up salon
+let salonSp='dog';
+const TICON={hat:'crown',eyes:'heart',neck:'bow'};
+function wearIcon(cat,k){const G=geo(SPECIES[0]);const t=G.HY-G.hry,vb=cat==='hat'?`130 ${t-68} 150 104`:cat==='eyes'?`118 ${G.ey-46} 164 92`:`122 ${G.HY+G.hry-26} 156 110`;return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${wearPiece(k,G)}</svg>`}
+function gSalon(){let cat='hat';const B=$('pBody');
+ B.innerHTML=`<div class="sal-l"><button class="arr" id="sPrev" aria-label="Previous animal">‹</button><div class="sal-pet" id="sPet"></div><button class="arr" id="sNext" aria-label="Next animal">›</button></div>
+ <div class="sal-r"><div class="seg" id="sCats"></div><div class="sal-items" id="sItems"></div><div class="btnrow"><button class="ghost" id="sClear">Take off</button><button class="ghost" id="sRnd">🎲 Surprise</button><button class="big blue" id="sPhoto">📸 Photo</button></div></div>`;
+ const w=()=>S.wear[salonSp]||(S.wear[salonSp]={});
+ const pet=()=>{const sp=spById(salonSp);$('sPet').innerHTML=tailSVG(sp)+dress(sp,animalSVG(sp).replace('m-sick','m-happy'));$('pInfo').textContent=spName(sp)};
+ const items=()=>{$('sCats').innerHTML=Object.keys(WEAR).map(k=>`<button class="${k===cat?'on':''}" data-k="${k}">${WEAR[k].n}</button>`).join('');
+  $('sCats').querySelectorAll('button').forEach(b=>b.onclick=()=>{SFX.tap();cat=b.dataset.k;items()});
+  $('sItems').innerHTML=Object.keys(WEAR[cat].items).map(k=>`<button class="witem ${w()[cat]===k?'on':''}" data-k="${k}">${wearIcon(cat,k)}<small>${WEAR[cat].items[k]}</small></button>`).join('');
+  $('sItems').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(w()[cat]===k)delete w()[cat];else w()[cat]=k;S.dressed=1;save();checkBadges();SFX.pop();pet();items()})};
+ const go=d=>{const i=SPECIES.findIndex(s=>s.id===salonSp);salonSp=SPECIES[(i+d+SPECIES.length)%SPECIES.length].id;SFX.tap();pet();items();animalSound(spById(salonSp),true)};
+ $('sPrev').onclick=()=>go(-1);$('sNext').onclick=()=>go(1);
+ $('sClear').onclick=()=>{S.wear[salonSp]={};save();SFX.tap();pet();items()};
+ $('sRnd').onclick=()=>{Object.keys(WEAR).forEach(k=>w()[k]=pick(Object.keys(WEAR[k].items)));S.dressed=1;save();checkBadges();SFX.ok();pet();items()};
+ $('sPhoto').onclick=()=>takePhoto(spById(salonSp));pet();items()}
+function takePhoto(sp){SFX.snip();const im=svgImg(dress(sp,animalSVG(sp).replace('m-sick','m-happy')).replace('<svg ','<svg width="800" height="880" '));const bad=()=>toast('Photo could not be saved on this device');
+ im.onerror=bad;im.onload=()=>{try{const c=document.createElement('canvas');c.width=1000;c.height=1140;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,1140);
+  const g=x.createLinearGradient(0,40,0,980);g.addColorStop(0,'#bfe6ff');g.addColorStop(1,'#ffd6e5');x.fillStyle=g;x.fillRect(40,40,920,920);
+  x.fillStyle='#ffffff88';for(let i=0;i<26;i++){x.beginPath();x.arc(60+(i*173)%880,60+(i*97)%880,8+i%5*4,0,7);x.fill()}
+  x.drawImage(im,130,90,790,869);x.fillStyle='#24324a';x.textAlign='center';x.font='800 58px "Baloo 2",system-ui,sans-serif';x.fillText(sp.n,500,1040);x.fillStyle='#ff4d74';x.font='700 32px "Baloo 2",system-ui,sans-serif';x.fillText('Paw Pals Hospital',500,1095);
+  c.toBlob(b=>{if(!b)return bad();const name='Paw-Pals-'+sp.id+'.png',url=URL.createObjectURL(b);
+   modal(`<h2>Lovely photo!</h2><img class="photo" src="${url}" alt="Photo of ${sp.n}"><div class="btnrow"><button class="ghost" id="phX">Close</button><button class="big" id="phS">Save photo</button></div>`);
+   $('phX').onclick=()=>{closeModal();setTimeout(()=>URL.revokeObjectURL(url),500)};
+   $('phS').onclick=()=>{const dl=()=>{const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Photo saved')};
+    try{const f=new File([b],name,{type:'image/png'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Paw Pals Hospital'}).catch(e=>{if(e.name!=='AbortError')dl()});else dl()}catch(e){dl()}}},'image/png')}catch(e){bad()}}}
+
+// ---- Find the Animal
+function gFind(){const n=S.diff==='easy'?3:S.diff==='hard'?5:4,total=6;let round=0,first=0,busy=false,dead=false;gameStop=()=>{dead=true};
+ const next=()=>{if(dead)return;if(round>=total)return gameWin('find',10+first*3,`You found ${first} of ${total} on the first try!`);
+  round++;busy=false;let miss=false;const opts=[];while(opts.length<n){const s=pick(SPECIES);if(!opts.includes(s))opts.push(s)}const want=pick(opts);
+  $('pInfo').textContent=round+' / '+total;const q={en:'Where is the '+want.n+'?',hi:(SPN[want.id]||[want.n])[0]+' कहाँ है?',gu:(SPN[want.id]||[0,want.n])[1]+' ક્યાં છે?'};
+  $('pBody').innerHTML=`<button class="ask" id="fAsk">🔊 ${q[lang()]}</button><div class="frow" style="--n:${n}">${opts.map(s=>`<button class="fcard mini" data-id="${s.id}" aria-label="${s.n}">${happySVG(s)}<small></small></button>`).join('')}</div>`;
+  $('fAsk').onclick=()=>sayL(q);setTimeout(()=>{if(!dead)sayL(q)},350);
+  $('pBody').querySelectorAll('.fcard').forEach(c=>c.onclick=()=>{if(busy)return;const s=spById(c.dataset.id);c.querySelector('small').textContent=spName(s);
+   if(s===want){busy=true;if(!miss)first++;c.classList.add('yes');SFX.ok();animalSound(s,true);cheer();setTimeout(next,1300)}
+   else{miss=true;c.classList.add('no');SFX.pop();setTimeout(()=>c.classList.remove('no'),500);if(lang()==='en')speak('That is the '+s.n+'. Try again!')}})};
+ next()}
+
+// ---- Memory match
+function gMatch(){const n=S.diff==='easy'?3:S.diff==='hard'?8:6,cols=S.diff==='easy'?3:4;let open=[],found=0,moves=0,lock=false,dead=false;gameStop=()=>{dead=true};
+ const set=SPECIES.slice().sort(()=>Math.random()-.5).slice(0,n),cards=set.concat(set).sort(()=>Math.random()-.5);
+ $('pBody').innerHTML=`<div class="mgrid n${n}" style="--c:${cols}">${cards.map((s,i)=>`<button class="mcard mini" data-i="${i}" aria-label="Card ${i+1}"><span class="mb"><svg viewBox="-24 -24 48 48"><g fill="#fff"><ellipse cy="8" rx="11" ry="9"/><circle cx="-12" cy="-3" r="5"/><circle cx="-4" cy="-10" r="5"/><circle cx="5" cy="-10" r="5"/><circle cx="13" cy="-3" r="5"/></g></svg></span><span class="mf">${happySVG(s)}</span></button>`).join('')}</div>`;
+ const info=()=>$('pInfo').textContent=found+' / '+n+' pairs';info();
+ $('pBody').querySelectorAll('.mcard').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('up'))return;c.classList.add('up');SFX.tap();open.push(c);if(open.length<2)return;moves++;const [a,b]=open;open=[];
+  if(cards[a.dataset.i]===cards[b.dataset.i]){found++;info();SFX.ok();animalSound(cards[a.dataset.i],true);a.classList.add('ok');b.classList.add('ok');if(found===n)setTimeout(()=>{if(!dead)gameWin('match',n*4,`All ${n} pairs in ${moves} turns!`)},900)}
+  else{lock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');lock=false},900)}})}
+
+// ---- Yummy catch
+function gCatch(){const sp=pick(SPECIES),good=[...new Set([sp.f,'🥕','🍎','🍌','🥦'])],bad=['🍔','🍭','🍩'];const goal=S.diff==='easy'?8:S.diff==='hard'?18:12,sf=S.diff==='easy'?.75:S.diff==='hard'?1.35:1;
+ const B=$('pBody');B.innerHTML=`<div class="carea" id="cArea"><div class="cpet mini" id="cPet">${happySVG(sp)}</div></div>`;const A=$('cArea'),P=$('cPet');
+ let x=A.clientWidth/2,tx=x,got=0,sp0=.4,items=[],dead=false,last=performance.now();gameStop=()=>{dead=true};
+ const info=()=>$('pInfo').textContent='🧺 '+got+' / '+goal;info();speak('Move your finger. Catch the healthy food!');
+ const mv=e=>{const r=A.getBoundingClientRect();tx=e.clientX-r.left};A.addEventListener('pointerdown',mv);A.addEventListener('pointermove',mv);
+ const loop=now=>{if(dead)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const W=A.clientWidth,H=A.clientHeight,pw=P.offsetWidth,ph=P.offsetHeight;
+  tx=Math.max(pw*.4,Math.min(W-pw*.4,tx));x+=(tx-x)*Math.min(1,dt*12);P.style.transform=`translateX(${x-pw/2}px) rotate(${Math.max(-10,Math.min(10,(tx-x)*.08))}deg)`;
+  sp0-=dt*sf;if(sp0<=0){sp0=.85;const isGood=Math.random()<.72,d=document.createElement('div');d.className='cfood';d.textContent=pick(isGood?good:bad);A.appendChild(d);items.push({d,x:40+Math.random()*(W-80),y:-40,v:(H*.32+Math.random()*H*.12)*sf,g:isGood})}
+  items=items.filter(o=>{o.y+=o.v*dt;o.d.style.transform=`translate(${o.x-24}px,${o.y-24}px)`;
+   if(o.y>H-ph*.75&&o.y<H-ph*.15&&Math.abs(o.x-x)<pw*.42){o.d.remove();if(o.g){got++;SFX.chomp();info();P.classList.remove('yum');void P.offsetWidth;P.classList.add('yum');if(got>=goal){dead=true;setTimeout(()=>{if(playOn)gameWin('catch',15+goal,`${spName(sp)} caught ${goal} healthy snacks!`)},400)}}else{SFX.bad();toast('Yuck! Healthy food only 🥕',900)}return false}
+   if(o.y>H+40){o.d.remove();return false}return true});
+  requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
 const LDECO={farm:['🌾','🐓','🚜'],river:['🌊','🐟','🛶'],beach:['🌴','🐚','⛱️'],forest:['🌲','🍄','🦉'],snow:['⛄','🏔️','❄️'],park:['🌳','🎠','🌷'],jungle:['🌴','🦜','🍌'],city:['🏙️','🚦','🏪']};
 function renderStories(){if(innerWidth>innerHeight)return renderStoriesWide();const L=$('storyList');let done=0;const n=STORIES.length,gap=170,top=110,H=top+n*gap;
  const pts=STORIES.map((st,i)=>({x:50+30*Math.sin(i*1.15),y:top+i*gap}));
@@ -1168,6 +1411,7 @@ $('cleanBtn').onclick=()=>{SFX.tap();if(S.clean>=95){toast('The hospital is alre
  startExam({sp:spById('dog'),name:'Buddy',ails:[]},{theme:'clinic',ails:['trash','spill'],happy:1,title:'Clean the Hospital',onDone:()=>{S.clean=100;S.cleaned++;save();addXP(15);goHome('lobby');notify('🧹','Hospital is spotless!','Patients love a clean hospital')}})};
 function openSettings(){
  modal(`<h2>⚙️ Settings</h2><div class="row">🔊 Sound & vibration<div class="sw2 ${S.sound?'on':''}" id="sSound"></div></div><div class="row"><span>🗣️ Read steps aloud<br><small style="color:#6b7a90;font-weight:600">For kids who can't read yet</small></span><div class="sw2 ${S.voice!==false?'on':''}" id="sVoice"></div></div>
+ <div class="row"><span>🌐 Treatment steps in</span><select id="sLang" class="selbox">${Object.keys(LANGS).map(k=>`<option value="${k}">${LANGS[k]}</option>`).join('')}</select></div>
  <div class="row"><span>🎵 Music</span><div class="sw2 ${S.music?'on':''}" id="sMusic"></div></div>
  <div class="row" style="display:block">🔉 Volume <input class="vol" id="sVol" type="range" min="0" max="100" value="${Math.round(S.vol*100)}"></div>
  <div class="row"><span>🌗 Day / Night</span><select id="sDay" style="font:inherit;border-radius:10px;padding:4px"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select></div>
@@ -1178,7 +1422,7 @@ function openSettings(){
  $('sVoice').onclick=e=>{S.voice=S.voice===false;e.target.classList.toggle('on',S.voice!==false);save();speak('Voice on')};$('sRelax').onclick=e=>{S.relax=!S.relax;e.target.classList.toggle('on',S.relax);save();SFX.tap();updateTimers()};
  $('sReset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Tap again to erase all progress';return}
   S=JSON.parse(JSON.stringify(DEF));save();applyTheme();queue=[];spawnT=2;refreshTop();closeModal();setTab('stories')};
- $('sDay').value=S.dayMode;$('sWx').value=S.weather;
+ $('sLang').value=lang();$('sLang').onchange=e=>{S.lang=e.target.value;save();sayL({en:'Hello!',hi:'नमस्ते!',gu:'નમસ્તે!'});if(S.lang!=='en'&&hasVoice(S.lang)===false)notify('🗣️','No '+LANGS[S.lang]+' voice on this device','Steps are still written in '+LANGS[S.lang])};$('sDay').value=S.dayMode;$('sWx').value=S.weather;
  $('sMusic').onclick=e=>{S.music=!S.music;e.target.classList.toggle('on',S.music);save();ac();SFX.tap()};
  $('sVol').oninput=e=>{S.vol=e.target.value/100;if(AC&&AC.master)AC.master.gain.value=S.vol;save()};$('sVol').onchange=()=>SFX.ok();
  $('sDay').onchange=e=>{S.dayMode=e.target.value;save();applyDayNight();if(isNight())checkBadges()};
@@ -1214,7 +1458,7 @@ let lastTick=performance.now(),secAcc=0;
 function tick(now){const dt=Math.min(.25,(now-lastTick)/1000);lastTick=now;
  if(started){
   if(queue.length<slots()){spawnT-=dt;if(spawnT<=0){const p=newPatient();queue.push(p);spawnT=rnd(6,11)*(1-.2*up('nurse'));if(tab==='lobby'&&$('home').classList.contains('on')){renderQueue();p.em?SFX.siren():SFX.pop()}if(p.em&&$('home').classList.contains('on'))notify('🚑','Emergency!',p.name+' the '+p.sp.n+' needs help fast');}}
-  if(!S.relax&&!story){let gone=null;queue.forEach(p=>{if(p!==current){p.pat-=dt;if(p.pat<=0)gone=p}});
+  if(!S.relax&&!story&&!playOn){let gone=null;queue.forEach(p=>{if(p!==current){p.pat-=dt;if(p.pat<=0)gone=p}});
    if(gone){queue=queue.filter(p=>p!==gone);if($('home').classList.contains('on')&&tab==='lobby'){renderQueue();toast(gone.name+' the '+gone.sp.n+' got tired of waiting 😢')}}}
   secAcc+=dt;if(secAcc>=1){secAcc=0;updateTimers()}
   if(examOn)examTick(dt)}
@@ -1316,7 +1560,7 @@ function runPhase(){const st=story.st,sp=story.sp,pet=st.pet,loc=LOCS[st.loc],k=
 function finishStory(){const st=story.st,sp=story.sp,m=story.mistakes,stars=m<=2?3:m<=6?2:1,coins=60+stars*20;
  S.coins+=coins;S.rescued++;S.album[sp.id]=(S.album[sp.id]||0)+1;S.stories[st.id]=Math.max(S.stories[st.id]||0,stars);S.journey[sp.id]=(S.journey[sp.id]||[]).concat([st.rescue].concat(story.checks||st.check,['surgery','meal'])).slice(-12);if(isNight())S.nightPlay++;dirty(5);save();addXP(60+stars*15);refreshTop();SFX.win();confetti();animalSound(sp,true);setWeather('none');
  const loc=LOCS[st.loc];
- modal(`<h2>Rescue complete!</h2><div class="postcard"><div class="room">${sceneSVG(st.loc)}</div><div class="pc">${P3.ok?`<img src="${petURL(sp,'m-happy',false)}">`:tailSVG(sp)+animalSVG(sp).replace('m-sick','m-happy')}</div></div>
+ modal(`<h2>Rescue complete!</h2><div class="postcard"><div class="room">${sceneSVG(st.loc)}</div><div class="pc">${P3.ok?`<img src="${petURL(sp,'m-happy',false)}">`:tailSVG(sp)+dress(sp,animalSVG(sp).replace('m-sick','m-happy'))}</div></div>
   <div class="stars">${[1,2,3].map(i=>`<span class="${i<=stars?'':'off'}">⭐</span>`).join('')}</div>
   <div class="callbox" style="margin:6px 0 12px"><div class="who2" style="animation:none">${st.ce}</div><div><b>${st.cl}</b><p>"Thank you, Doctor! ${st.pet} is healthy and ${loc.n} is clean again!"</p></div></div>
   <div class="reward"><div>🪙 +${coins}</div><div>🐾 ${S.rescued} rescues</div></div><div class="btnrow"><button class="ghost" id="fMenu">All stories</button><button class="big" id="fNext">Next rescue</button></div>`);
@@ -1403,6 +1647,8 @@ function toolsAvail(){const cats=new Set(ex.inst.map(i=>AIL[i.type].c)),set=[];c
  if(cats.has('feed')||cats.has('ot'))set.sort(()=>Math.random()-.5);
  return set}
 const toolEmoji=t=>t==='food'?ex.p.sp.f:t==='alt1'?ex.alts[0]:t==='alt2'?ex.alts[1]:TOOLS[t].e;
+function renderTrail(){const all=[];ex.inst.forEach(i=>AIL[i.type].steps.forEach((t,j)=>all.push({t,done:i.done||j<i.step})));const cur=all.findIndex(a=>!a.done);
+ $('trail').innerHTML=all.map((a,i)=>`<i class="${a.done?'done':i===cur?'cur':''}">${a.done?'✓':toolEmoji(a.t)}</i>`).join('')}
 function curTool(){const a=activeInst()[0];return a?AIL[a.type].steps[a.step]:null}
 function renderTray(){const tr=$('tray'),t=curTool();tr.innerHTML='';ex.tool=t;if(!t)return;
  const b=document.createElement('button');b.className='tool one sel';b.dataset.t=t;b.innerHTML=`${toolEmoji(t)}<small>${TOOLS[t].n}</small>`;
@@ -1412,10 +1658,10 @@ function setMood(){if(!ex||!ex.svg)return;const a=ex.inst.filter(i=>!i.done);con
  sv.classList.remove('m-sick','m-ok','m-happy');sv.classList.add(!a.length||ex.o.happy?'m-happy':a.length<ex.inst.length?'m-ok':'m-sick');
  sv.classList.toggle('fever',a.some(i=>i.type==='fever'));sv.classList.toggle('open',a.some(i=>i.type==='teeth'));
  $('avw').classList.toggle('sick',!!a.length&&!ex.o.happy)}
-function stepText(i){return AIL[i.type].tx[i.step].replace('{obj}',ex.p.obj?(story?story.st.objN:'object'):'object')}
+function stepObj(i){return trObj(AIL[i.type].tx[i.step],story?story.st.objN:'object')}
 function renderTasks(){
  $('tasks').innerHTML=ex.inst.map(i=>{const A=AIL[i.type];return `<div class="task ${i.done?'done':''}">${i.done?'✅':A.i} ${A.n}<span class="sd">${A.steps.map((_,j)=>`<i class="${j<i.step||i.done?'f':''}"></i>`).join('')}</span></div>`}).join('');
- const a=activeInst()[0],txt=a?stepText(a):'All done! 🎉';$('instr').textContent=txt;if(ex.lastSaid!==txt){ex.lastSaid=txt;setTimeout(()=>{if(ex&&ex.lastSaid===txt)speak(txt)},ex.said?1100:500);ex.said=1}renderTray();setMood()}
+ const a=activeInst()[0],so=a?stepObj(a):trObj('All done! 🎉'),txt=so[lang()];ex.so=so;$('instr').textContent=txt;if(ex.lastSaid!==txt){ex.lastSaid=txt;setTimeout(()=>{if(ex&&ex.lastSaid===txt)sayL(so)},ex.said?1100:500);ex.said=1}renderTray();renderTrail();setMood()}
 function renderTargets(){const L=$('targets');L.innerHTML='';const ct=curTool();
  activeInst().filter(i=>AIL[i.type].steps[i.step]===ct).forEach(i=>{i.targets.forEach(t=>{if(t.hp<=0||t.hidden)return;const d=document.createElement('div');d.className='t '+t.kind;
   d.style.left=t.x*100+'%';d.style.top=t.y*100+'%';if(t.emo)d.textContent=t.emo;
@@ -1509,7 +1755,7 @@ function afterHit(inst){
   if(s===1)addDecor('iodine',fr(200,300),null,'under');if(s===3)toast('Got it out! '+(ex.p.obj||''));
   if(s===5){addDecor('band big',fr(200,300));setTimeout(()=>{if(ex&&ex.svg){ex.svg.classList.remove('sleep');fx('😊',.6,.25)}},700)}}
  if(k==='plant'){if(s===0){const d=addDecor('plant',inst.p);d.textContent='🌱';inst.pl=d}else{inst.pl.textContent='🌳';inst.pl.style.fontSize='70px';fx('✨',inst.p.x,inst.p.y-.1)}}
- inst.step++;SFX.step();buzz(30);speak(cheer());
+ inst.step++;SFX.step();buzz(30);speak(cheer(),lang());
  if(inst.step>=AIL[k].steps.length){inst.done=true;fx('✅',.5,.12)}else inst.targets=makeTargets(inst);
  renderTasks();renderTargets();
  if(!ex.inst.some(i=>!i.done))setTimeout(finishExam,k==='board'?1000:650)}
@@ -1527,13 +1773,13 @@ function examTick(dt){if(!ex)return;
   $('lens').querySelector('.crack').style.display=over?'block':'none'}
  activeInst().forEach(i=>i.targets.forEach(t=>{if(t.kind!=='flea'||t.hp<=0)return;t.jt-=dt;if(t.jt<=0){t.jt=rnd(.5,1.4);const np=Z.body();t.tx=np.x;t.ty=np.y}
   if(t.tx!=null){t.x+=(t.tx-t.x)*Math.min(1,dt*6);t.y+=(t.ty-t.y)*Math.min(1,dt*6)}if(t.el){t.el.style.left=t.x*100+'%';t.el.style.top=t.y*100+'%'}}));if(ex&&!ex.down&&activeInst()[0]&&activeInst()[0].type==='fleas')placeGuide()}
-$('sayBtn').onclick=()=>{if(ex)speak($('instr').textContent)};$('hintBtn').onclick=()=>{SFX.tap();if(!ex)return;const a=activeInst()[0];if(!a)return;const t=AIL[a.type].steps[a.step];ex.hints++;
+$('sayBtn').onclick=()=>{if(ex&&ex.so)sayL(ex.so)};$('hintBtn').onclick=()=>{SFX.tap();if(!ex)return;const a=activeInst()[0];if(!a)return;const t=AIL[a.type].steps[a.step];ex.hints++;
  const b=$('tray').querySelector(`[data-t="${t}"]`);if(b){b.classList.add('hint');b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
  a.targets.forEach(tg=>{if(tg.hp<=0||tg.kind==='flea')return;const g=document.createElement('div');g.className='t glow';g.style.left=tg.x*100+'%';g.style.top=tg.y*100+'%';$('targets').appendChild(g);setTimeout(()=>g.remove(),1800)});
  toast('Use the '+toolEmoji(t)+' '+TOOLS[t].n)};
 $('backBtn').onclick=()=>{SFX.tap();if(story)return askLeave();if(history.state&&history.state.s==='exam')history.back();else leaveExam()};
 function leaveExam(){examOn=false;ex=null;current=null;goHome('lobby')}
-window.addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if($('ov').classList.contains('on')&&!story){closeModal();return}if(story){try{history.pushState({s:'story'},'')}catch(e){}askLeave();return}if(examOn)leaveExam()});
+window.addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}if($('ov').classList.contains('on')&&!story&&!playOn){closeModal();return}if(story){try{history.pushState({s:'story'},'')}catch(e){}askLeave();return}if(playOn){closePlay();return}if(examOn)leaveExam()});
 function finishExam(){
  const p=ex.p,o=ex.o;
  if(o.onDone){examOn=false;$('guide').style.display='none';const done=o.onDone;if(!o.happy&&!ex.inst.some(i=>i.type==='board'))$('avw').className='avw happy';SFX.win();confetti();
@@ -1565,7 +1811,7 @@ applyTheme();applyDayNight();refreshTop();requestAnimationFrame(tick);requestAni
 (function(){const tips=['Warming up the ambulance…','Fluffing the pillows…','Filling the food bowls…','Polishing the stethoscope…'];let p=0;const f=$('lfill'),t=$('ltip');
  const iv=setInterval(()=>{p+=12+Math.random()*14;f.style.width=Math.min(100,p)+'%';t.textContent=tips[Math.floor(p/30)%tips.length];if(p>=100){clearInterval(iv);setTimeout(()=>{$('loader').classList.add('done');setTimeout(()=>$('loader').remove(),600)},250)}},160)})();
 setInterval(applyDayNight,60000);$('rotSkip').onclick=()=>{document.body.classList.add('rotok')};
-window.__g={startExam,spById,get ex(){return ex},get drv(){return drv},get story(){return story},S:()=>S,STORIES,startStory,activeInst,AIL,closeModal,setTab,finishDrive:()=>{if(drv){drv.x=drv.D}}};
+window.__g={openGame,get playOn(){return playOn},sceneSVG,svgImg,portrait,TR,SPN,SPECIES,startExam,spById,get ex(){return ex},get drv(){return drv},get story(){return story},S:()=>S,STORIES,startStory,activeInst,AIL,closeModal,setTab,finishDrive:()=>{if(drv){drv.x=drv.D}}};
 }
 </script>
 <script>
