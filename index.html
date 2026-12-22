@@ -356,6 +356,76 @@ body.night #home .sec,body.night #home .brand{color:#fff}
 body.night .tsky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 20%,#fff,transparent),radial-gradient(2px 2px at 60% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 80% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 40%,#fff,transparent),radial-gradient(2px 2px at 10% 45%,#fff,transparent);animation:twk 3s ease-in-out infinite}
 @keyframes twk{50%{opacity:.4}}
 
+
+/* ================= LANDSCAPE ================= */
+#rotate{display:none;position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#6cc6ff,#ffd1dc);flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:30px}
+#rotate .rph{font-size:90px;animation:rotph 2s ease-in-out infinite}@keyframes rotph{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotate b{font:800 28px 'Baloo 2',system-ui;color:#1d3b6e}#rotate span{font-weight:700;color:#1d3b6e}#rotate .ghost{margin-top:16px;background:#fff}
+@media (orientation:portrait) and (max-width:820px){body:not(.rotok) #rotate{display:flex}}
+@media (orientation:landscape){
+ /* title */
+ #title .tbody{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto 1fr;align-items:center;justify-items:center;column-gap:10px}
+ #title .logo{grid-column:1;grid-row:2;font-size:min(56px,11vh);margin:0 0 min(16px,3vh)}.logo b{font-size:min(22px,4vh)}
+ #playBtn{grid-column:1;grid-row:3}#title .by{grid-column:1;grid-row:4;margin-top:8px}
+ #title .hero{grid-column:2;grid-row:1/4;align-self:end;width:min(230px,44vh);height:min(250px,48vh)}#title .heroamb{grid-column:2;grid-row:4/6;align-self:start;width:min(220px,38vh);margin-top:-10px}
+ #instBtn,#iosHint{grid-column:1}
+ #title #playBtn{grid-column:1;grid-row:3}
+ .big.mega{font-size:min(32px,6vh);padding:min(12px,2vh) 56px}
+ .hills{height:30%}
+ /* home: side nav */
+ #home.on{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ #home .top{grid-column:2;grid-row:1;padding:8px 14px 4px}
+ #home .content{grid-column:2;grid-row:2;padding:4px 16px 14px}
+ #home .nav{grid-column:1;grid-row:1/3;flex-direction:column;margin:8px 0 8px 8px;padding:6px;justify-content:center;gap:4px}
+ #home .nav button{flex:none;padding:8px 0;font-size:12px}#home .nav button span{font-size:26px}
+ .stats{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .hmap{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .badges{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .colors{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #tab-garage .gprev svg{width:min(100%,280px)}
+ #queue,#ward{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+ .desk{margin-bottom:4px}
+ /* treatment screen: huge animal left, side panel right */
+ #exam.on{display:grid;grid-template-columns:minmax(0,1fr) min(40vw,340px);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ #exam .etop{grid-column:2;grid-row:1;padding:8px 10px 4px}
+ #exam #ePh{grid-column:2;grid-row:2;padding:2px 10px}
+ #exam .tasks{grid-column:2;grid-row:3;padding:4px 10px}
+ #exam .instr{grid-column:2;grid-row:4;margin:6px 10px 0;font-size:16px!important;align-items:flex-start;flex-wrap:wrap}
+ #exam .tray{grid-column:2;grid-row:6;background:none;padding:8px 10px 12px}
+ #exam .stagewrap{grid-column:1;grid-row:1/7;padding:6px 0 4px;align-items:flex-end}
+ #exam .etop,#exam .tasks,#exam .instr,#exam #ePh,#exam .tray{background-clip:padding-box}
+ #exam .etop{background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:0 0 0 22px;margin-left:0}
+ #exam.th-ot .etop,#exam.loc .etop{background:rgba(20,40,60,.35)}
+ #stage{width:min(calc((100vh - 22px) * .909),calc(100vw - min(40vw,340px) - 30px))!important;max-width:none!important}
+ .table{left:-14%;right:-14%}
+ .mon{left:2%;right:auto;top:6%;width:min(18%,170px)}
+ .lamp{left:30%;top:2%;width:30%}.beam{left:30%;top:6%;width:56%;height:90%}
+ .tool.one{min-width:0;width:100%;height:76px}
+ .toast{top:auto;bottom:22%;left:30%}
+ .cheer{left:30%}
+ /* drive */
+ .dhud{max-width:640px;margin:0 auto;width:100%}
+ .dbtns{bottom:calc(10px + env(safe-area-inset-bottom))}.dbtns button{width:64px;height:64px;font-size:28px}
+ /* modals fit short screens */
+ .ov{padding:10px}
+ .modal{max-width:560px;max-height:96vh;padding:14px 18px}
+ .modal h2{font-size:22px}.modal p{margin:4px 0 10px}
+ .modal .face{width:96px;height:94px}
+ .postcard{height:130px}.postcard .pc{width:120px;height:132px}
+ .stars{font-size:30px}
+ .callbox{margin:6px 0 10px}
+ .profile .face{width:110px;height:108px}
+ .modal [style*="font-size:4"],.modal [style*="font-size:5"],.modal [style*="font-size:6"]{font-size:34px!important;line-height:1}
+ .modal .face{width:78px;height:76px}
+ #tab-stories .desk{display:none}
+ #tab-stories{display:flex;flex-direction:column}
+ #tab-stories[style*="none"]{display:none!important}
+ #storyList{flex:1;min-height:220px;overflow-x:auto;overflow-y:hidden;border-radius:28px}
+ #storyList .map{height:100%!important;margin:0}
+}
+@media (orientation:landscape) and (min-height:600px){ #exam .instr{font-size:19px!important}.tool.one{height:96px;font-size:52px} }
+
 /* title+map */
 .p3c{position:absolute;inset:0;width:100%;height:100%;display:block}
 .face img,.bub img,.pc img{width:100%;height:100%;object-fit:cover;display:block}
@@ -445,8 +515,8 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
    <div class="hero" id="hero"><div class="cross">✚</div></div>
    <div class="heroamb" id="heroAmb"></div>
    <button class="big mega" id="playBtn">▶ PLAY</button>
-   <button class="ghost" id="instBtn" style="display:none;margin-top:14px;font-size:18px;background:#fff">📲 Install app</button>
-   <div id="iosHint" style="display:none;margin-top:10px;color:#1d3b6e;font-weight:700;font-size:14px;padding:0 24px">To install: tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b></div>
+   <button class="ghost" id="instBtn" style="display:none;margin-top:10px;font-size:18px;background:#fff">📲 Install app</button>
+   <div id="iosHint" style="display:none;margin-top:8px;color:#1d3b6e;font-weight:700;font-size:14px;padding:0 24px">To install: tap <b>Share</b> ⬆️ then <b>Add to Home Screen</b></div>
    <div class="by">App by Akshay Kadia</div>
   </div>
 </section>
@@ -542,6 +612,7 @@ body.night .tsky::after{content:"";position:absolute;inset:0;background-image:ra
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
 <canvas id="wx"></canvas><div id="notifs"></div>
 <div id="doorL" class="door l"><i></i></div><div id="doorR" class="door r"><i></i></div>
+<div id="rotate"><div class="rph">📱</div><b>Turn your phone sideways</b><span>Paw Pals is best played in landscape</span><button class="ghost" id="rotSkip">Play this way</button></div>
 <div id="loader"><div class="lpaw">🐾</div><div class="ltitle">Paw Pals Hospital</div><div class="lbar"><i id="lfill"></i></div><div class="ltip" id="ltip">Warming up the ambulance…</div></div>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
@@ -976,14 +1047,16 @@ function sceneSVG(loc){const L=LOCS[loc]||LOCS.park;let p='';
  if(loc==='beach')ground=`<rect x="0" y="330" width="400" height="60" fill="#3fb4d9"/><path d="M0 330 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="#3fb4d9" stroke="#fff" stroke-width="4"/><rect x="0" y="385" width="400" height="300" fill="${L.ground}"/>`;
  if(loc==='city')ground+=`<rect x="0" y="380" width="400" height="26" fill="#9aa4b2"/><rect x="0" y="406" width="400" height="300" fill="#6b7380"/><path d="M0 470 h40 M80 470 h40 M160 470 h40 M240 470 h40 M320 470 h40" stroke="#fff" stroke-width="6" opacity=".6"/>`;
  if(loc==='park')ground+=`<path d="M150 380 Q200 450 120 680 L280 680 Q230 450 250 380Z" fill="#e8d3a4"/>`;
- return `<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[0]}"/><stop offset="1" stop-color="${L.sky[1]}"/></linearGradient>
+ const land=innerWidth>innerHeight;
+ return `<svg viewBox="${land?'-450 0 1300 600':'0 0 400 600'}" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[0]}"/><stop offset="1" stop-color="${L.sky[1]}"/></linearGradient>
  <radialGradient id="sung"><stop offset="0" stop-color="#fff6c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></radialGradient>
  <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(L.hill,.15)}"/><stop offset="1" stop-color="${shade(L.hill,-.12)}"/></linearGradient>
  <linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
  <radialGradient id="lf" cx="35%" cy="30%"><stop offset="0" stop-color="#7cc86a"/><stop offset="1" stop-color="#3f8f3c"/></radialGradient><linearGradient id="trk"><stop offset="0" stop-color="#8a5c38"/><stop offset="1" stop-color="#5e3d22"/></linearGradient></defs>
- <rect width="400" height="600" fill="url(#skyg)"/><circle cx="330" cy="70" r="80" fill="url(#sung)"/><circle cx="330" cy="70" r="28" fill="#fff8d0"/>
+ <rect x="-450" width="1300" height="600" fill="url(#skyg)"/><circle cx="330" cy="70" r="80" fill="url(#sung)"/><circle cx="330" cy="70" r="28" fill="#fff8d0"/>
  <ellipse cx="90" cy="90" rx="40" ry="14" fill="#fff" opacity=".85"/><ellipse cx="120" cy="82" rx="28" ry="14" fill="#fff" opacity=".85"/>
- <path d="M0 300 Q70 250 150 290 T300 270 T400 285 L400 400 L0 400Z" fill="${L.hill}" opacity=".45"/><path d="M0 340 Q80 290 160 330 T320 320 T400 330 L400 400 L0 400Z" fill="url(#hg)"/>${p}${ground}<rect x="0" y="380" width="400" height="300" fill="url(#gsh)"/>${loc==='city'||loc==='beach'||loc==='snow'?'':Array.from({length:22},(_,i)=>{const x=(i*37+11)%400,y=400+(i*53)%190;return `<path d="M${x} ${y} l3 -11 l3 11 l3 -8 l2 8" stroke="${shade(L.ground,-.25)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}).join('')}</svg>`}
+ ${(()=>{const world=`<path d="M0 300 Q70 250 150 290 T300 270 T400 285 L400 400 L0 400Z" fill="${L.hill}" opacity=".45"/><path d="M0 340 Q80 290 160 330 T320 320 T400 330 L400 400 L0 400Z" fill="url(#hg)"/>${p}${ground}<rect x="0" y="380" width="400" height="300" fill="url(#gsh)"/>${loc==='city'||loc==='beach'||loc==='snow'?'':Array.from({length:22},(_,i)=>{const x=(i*37+11)%400,y=400+(i*53)%190;return `<path d="M${x} ${y} l3 -11 l3 11 l3 -8 l2 8" stroke="${shade(L.ground,-.25)}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`}).join('')}`;
+  return land?[-800,-400,0,400].map(dx=>`<g transform="translate(${dx} 0)">${world}</g>`).join('')+`<g transform="translate(800 0)">${world}</g>`:world})()}</svg>`}
 function roomSVG(theme){
  const C={clinic:{w1:'#eaf6ff',w2:'#cfe8fb',pan:'#b9dcf5',fl1:'#c9dcec',fl2:'#a9c2d8',acc:'#ff8fa8'},
   ot:{w1:'#2d7480',w2:'#1f5560',pan:'#3f8c97',fl1:'#9fb8bd',fl2:'#7f9ba1',acc:'#7fe3d0'},
@@ -1000,11 +1073,12 @@ function roomSVG(theme){
  if(theme==='feed')props+=`<g transform="translate(26 386)"><rect width="120" height="8" rx="3" fill="#c99b62"/><text x="4" y="-6" font-size="30">🥕🍎🦴</text></g><g transform="translate(330 360)"><path d="M-18 70 L-14 30 H14 L18 70Z" fill="#e07b4f"/><path d="M0 30 C-30 10 -26 -20 -8 -30 C-4 -10 0 0 0 30 C0 0 6 -16 20 -26 C28 -6 22 18 0 30" fill="#4caf6a"/></g>`;
  if(theme==='ot')props+=`<g transform="translate(28 346)"><rect width="70" height="8" rx="3" fill="#cfe3e6"/><rect x="0" y="8" width="6" height="150" fill="#cfe3e6"/><rect x="64" y="8" width="6" height="150" fill="#cfe3e6"/><rect y="70" width="70" height="6" rx="3" fill="#cfe3e6"/><rect x="8" y="-22" width="14" height="22" rx="3" fill="#7fe3d0"/><rect x="28" y="-30" width="10" height="30" rx="3" fill="#ffd36e"/><rect x="44" y="-18" width="18" height="18" rx="4" fill="#ff8fa8"/></g>
   <g transform="translate(352 170)"><rect x="-3" y="0" width="6" height="360" fill="#cfe3e6"/><rect x="-22" y="0" width="44" height="5" rx="2" fill="#cfe3e6"/><rect x="-20" y="8" width="26" height="40" rx="8" fill="#e9f7ff" opacity=".9"/><path d="M-7 48 Q-7 120 -2 170" stroke="#e9f7ff" stroke-width="3" fill="none"/></g>`;
- return `<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.w1}"/><stop offset="1" stop-color="${C.w2}"/></linearGradient>
+ const land=innerWidth>innerHeight;
+ return `<svg viewBox="${land?'-450 150 1300 650':'0 0 400 800'}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.w1}"/><stop offset="1" stop-color="${C.w2}"/></linearGradient>
  <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.fl1}"/><stop offset="1" stop-color="${C.fl2}"/></linearGradient><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcaff"/><stop offset="1" stop-color="#dff3ff"/></linearGradient>
  <radialGradient id="rv" cx="50%" cy="45%" r="75%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>
- <rect width="400" height="500" fill="url(#rw)"/>${paws}<rect y="410" width="400" height="90" fill="${C.pan}" opacity=".7"/><rect y="404" width="400" height="8" fill="#fff" opacity=".7"/>
- <rect y="500" width="400" height="300" fill="url(#rf)"/>${tiles}<rect y="496" width="400" height="8" fill="#fff" opacity=".5"/>${props}<rect width="400" height="800" fill="url(#rv)"/></svg>`}
+ <rect x="-450" width="1300" height="500" fill="url(#rw)"/>${land?[-800,-400,0,400,800].map(dx=>`<g transform="translate(${dx} 0)">${paws}</g>`).join(''):paws}<rect x="-450" y="410" width="1300" height="90" fill="${C.pan}" opacity=".7"/><rect x="-450" y="404" width="1300" height="8" fill="#fff" opacity=".7"/>
+ <rect x="-450" y="500" width="1300" height="300" fill="url(#rf)"/>${land?[-800,-400,0,400,800].map(dx=>`<g transform="translate(${dx} 0)">${tiles}</g>`).join(''):tiles}<rect x="-450" y="496" width="1300" height="8" fill="#fff" opacity=".5"/>${land?`<g transform="translate(-440 40)">${props}</g>`:props}<rect x="-450" width="1300" height="800" fill="url(#rv)"/></svg>`}
 function roomHTML(theme){
  const mon=(b)=>`<div class="mon"><svg viewBox="0 0 150 60" preserveAspectRatio="none"><polyline class="ecg" points="0,35 30,35 38,35 44,12 50,52 56,35 80,35 88,28 94,35 150,35"/></svg><b id="bpm">♥ ${b}</b></div>`;
  if(theme==='clinic')return roomSVG('clinic')+mon(88);
@@ -1020,6 +1094,18 @@ function setTab(t){tab=t;document.querySelectorAll('.nav button').forEach(b=>b.c
  if(t==='stories'){renderDiff();renderStories()}if(t==='lobby'){renderDash();renderQueue();renderWard();renderBadges();$('deskMsg').innerHTML=pick(DESK)}
  if(t==='garage')renderGarage();if(t==='album')renderAlbum();if(t==='shop')renderShop();refreshTop()}
 function goHome(t){show('home');setWeather('none');setTab(t||tab)}
+function renderStoriesWide(){const L=$('storyList');let done=0;const n=STORIES.length,gap=180,left=110,Wd=left+n*gap,Hh=Math.max(220,L.clientHeight||260);
+ const pts=STORIES.map((st,i)=>({x:left+i*gap,y:50+22*Math.sin(i*1.2)}));
+ let d=`M ${pts[0].x-110} ${pts[0].y}`;pts.forEach((p,i)=>{const q=i?pts[i-1]:{x:p.x-110,y:p.y};d+=` C ${q.x+gap/2} ${q.y}, ${p.x-gap/2} ${p.y}, ${p.x} ${p.y}`});
+ let html=`<div class="map" style="width:${Wd}px;height:100%"><svg class="road" viewBox="0 0 ${Wd} 100" preserveAspectRatio="none" style="width:${Wd}px"><path d="${d}" stroke="#c99b62" stroke-width="16" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#fff" stroke-width="4" stroke-dasharray="14 14" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
+ STORIES.forEach((st,i)=>{const sp=spById(st.sp),stars=S.stories[st.id]||0,loc=LOCS[st.loc],p=pts[i];if(stars)done++;const de=LDECO[st.loc]||['🌳'];
+  html+=`<div class="mdeco" style="left:${p.x+70}px;top:${p.y>50?14:84}%">${de[i%de.length]}</div>`;
+  html+=`<div class="node ${stars?'done':''}" data-i="${i}" style="left:${p.x}px;top:${p.y}%"><div class="num">${i+1}</div><div class="bub mini" style="background:radial-gradient(circle at 50% 30%,${loc.sky[1]},${loc.sky[0]} 60%,${loc.ground})">${portrait(sp,stars?'m-happy':'m-sick')}</div><div class="lbl">${st.t}</div><div class="st">${[1,2,3].map(k=>`<span class="${k<=stars?'':'off'}">⭐</span>`).join('')}</div>${!stars&&i===STORIES.findIndex(x=>!S.stories[x.id])?'<div class="tap">👈</div>':''}</div>`});
+ html+='</div>';L.innerHTML=html;
+ L.querySelectorAll('.node').forEach(nd=>nd.onclick=()=>{SFX.tap();startStory(STORIES[+nd.dataset.i])});
+ const first=STORIES.findIndex(x=>!S.stories[x.id]);if(first>1)L.scrollLeft=Math.max(0,pts[first].x-200);
+ $('storyCount').textContent=done+' / '+n+' rescued'}
+window.addEventListener('resize',()=>{clearTimeout(window._rs);window._rs=setTimeout(()=>{if($('home').classList.contains('on')&&tab==='stories')renderStories()},300)});
 function renderDiff(){$('diffSeg').innerHTML=Object.keys(DIFF).map(k=>`<button class="${S.diff===k?'on':''}" data-k="${k}">${DIFF[k].e} ${DIFF[k].n}</button>`).join('');
  $('diffSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{SFX.tap();S.diff=b.dataset.k;save();renderDiff();speak(DIFF[S.diff].n+' level');toast(DIFF[S.diff].e+' '+DIFF[S.diff].n+': '+(S.diff==='easy'?'shorter drives, fewer problems':S.diff==='hard'?'longer drives, more problems':'the normal challenge'))})}
 let lastStats='';
@@ -1046,7 +1132,7 @@ function roomGo(r){
  if(r==='feed')return startExam(p,{theme:'feed',ails:['meal'],title:'Feeding Area',onDone:()=>{addXP(10);S.coins+=10;save();goHome('lobby');notify('🍽️','Yummy!',p.name+' loved the meal · +10 coins')}})}
 function renderBadges(){let n=0;$('badges').innerHTML=BADGES.map(b=>{const on=!!S.badges[b.id];if(on)n++;return `<div class="bdg ${on?'on':'off'}"><i>${b.e}</i><b>${b.n}</b><small>${b.d}</small></div>`}).join('');$('badgeCount').textContent=n+' / '+BADGES.length}
 const LDECO={farm:['🌾','🐓','🚜'],river:['🌊','🐟','🛶'],beach:['🌴','🐚','⛱️'],forest:['🌲','🍄','🦉'],snow:['⛄','🏔️','❄️'],park:['🌳','🎠','🌷'],jungle:['🌴','🦜','🍌'],city:['🏙️','🚦','🏪']};
-function renderStories(){const L=$('storyList');let done=0;const n=STORIES.length,gap=170,top=110,H=top+n*gap;
+function renderStories(){if(innerWidth>innerHeight)return renderStoriesWide();const L=$('storyList');let done=0;const n=STORIES.length,gap=170,top=110,H=top+n*gap;
  const pts=STORIES.map((st,i)=>({x:50+30*Math.sin(i*1.15),y:top+i*gap}));
  let d=`M ${pts[0].x} ${pts[0].y-110}`;pts.forEach((p,i)=>{const q=i?pts[i-1]:{x:p.x,y:p.y-110};d+=` C ${q.x} ${q.y+gap/2}, ${p.x} ${p.y-gap/2}, ${p.x} ${p.y}`});
  let html=`<div class="map" style="height:${H}px"><svg class="road" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${d}" stroke="#c99b62" stroke-width="16" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${d}" stroke="#fff" stroke-width="4" stroke-dasharray="14 14" fill="none" vector-effect="non-scaling-stroke"/></svg>`;
@@ -1337,6 +1423,7 @@ function renderTargets(){const L=$('targets');L.innerHTML='';const ct=curTool();
   if(t.mode==='rub'&&t.kind!=='ring'&&t.kind!=='cutdot')d.style.opacity=.35+.65*t.hp/t.max;t.el=d;L.appendChild(d)})});placeGuide()}
 function openDoors(){const l=$('doorL'),r=$('doorR');l.classList.add('shut');r.classList.add('shut');void l.offsetWidth;tone(200,.5,'sine',.05,0,120);
  setTimeout(()=>{l.classList.remove('shut');r.classList.remove('shut')},250)}
+window.addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(examOn&&ex)$('room').innerHTML=roomHTML(ex.o.theme||'clinic')},250)});
 function placeGuide(){const g=$('guide');if(!ex||!examOn||ex.down){g.style.display='none';return}const a=activeInst()[0];const t=a&&a.targets.find(x=>x.hp>0);if(!t){g.style.display='none';return}
  g.style.display='block';g.style.left=t.x*100+'%';g.style.top=t.y*100+'%';g.textContent=t.mode==='rub'||t.mode==='scan'?'👆':t.mode==='hold'?'👇':t.mode==='pull'?'👉':'👆'}
 function addDecor(cls,p,rot,layer){const d=document.createElement('div');d.className='t '+cls;d.style.left=p.x*100+'%';d.style.top=p.y*100+'%';if(rot!=null)d.style.transform=`translate(-50%,-50%) rotate(${rot}deg)`;$(layer||'decor').appendChild(d);return d}
@@ -1471,13 +1558,13 @@ function daily(){const today=new Date().toDateString();if(S.day===today)return;c
 function confetti(){const c=$('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
  const cols=['#ff6b8b','#ffbf3c','#4aa3ff','#2fbf71','#b06bff'],P=[];for(let i=0;i<120;i++)P.push({x:innerWidth/2,y:innerHeight*.45,vx:rnd(-7,7),vy:rnd(-13,-4),s:rnd(5,10),c:pick(cols),r:rnd(0,6),vr:rnd(-.3,.3)});
  let f=0;(function an(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<110)requestAnimationFrame(an);else x.clearRect(0,0,c.width,c.height)})()}
-$('playBtn').onclick=()=>{ac();SFX.siren();speak('Welcome to Paw Pals Hospital! Pick a rescue!');started=true;goHome('stories');setTimeout(daily,500)};
+$('playBtn').onclick=()=>{ac();try{const de=document.documentElement;if(matchMedia('(pointer:coarse)').matches&&de.requestFullscreen&&!document.fullscreenElement)de.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}SFX.siren();speak('Welcome to Paw Pals Hospital! Pick a rescue!');started=true;goHome('stories');setTimeout(daily,500)};
 if(P3.ok){const hp=P3.live($('hero'),SPECIES[0],{spin:.7});hp.cl.remove('m-sick');hp.cl.add('m-happy')}else $('hero').insertAdjacentHTML('afterbegin',tailSVG(SPECIES[0])+animalSVG(SPECIES[0]).replace('m-sick','m-happy'));
 $('heroAmb').innerHTML=ambSVG(S.amb.type,S.amb.color);$('floaty').innerHTML=Array.from({length:12},(_,i)=>`<span style="left:${(i*8.3+3)%100}%;animation-duration:${9+(i*7)%8}s;animation-delay:${-i*1.3}s">${['🐾','💖','⭐','🫧'][i%4]}</span>`).join('');
 applyTheme();applyDayNight();refreshTop();requestAnimationFrame(tick);requestAnimationFrame(wxLoop);startMusic();
 (function(){const tips=['Warming up the ambulance…','Fluffing the pillows…','Filling the food bowls…','Polishing the stethoscope…'];let p=0;const f=$('lfill'),t=$('ltip');
  const iv=setInterval(()=>{p+=12+Math.random()*14;f.style.width=Math.min(100,p)+'%';t.textContent=tips[Math.floor(p/30)%tips.length];if(p>=100){clearInterval(iv);setTimeout(()=>{$('loader').classList.add('done');setTimeout(()=>$('loader').remove(),600)},250)}},160)})();
-setInterval(applyDayNight,60000);
+setInterval(applyDayNight,60000);$('rotSkip').onclick=()=>{document.body.classList.add('rotok')};
 window.__g={startExam,spById,get ex(){return ex},get drv(){return drv},get story(){return story},S:()=>S,STORIES,startStory,activeInst,AIL,closeModal,setTab,finishDrive:()=>{if(drv){drv.x=drv.D}}};
 }
 </script>
